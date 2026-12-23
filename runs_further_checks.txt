@@ -1,0 +1,11 @@
+forces_nokp_singlet_start_relax 1
+forces_gamma_singlet_start_relax 1
+forces_gamma_real_singlet_start_relax 1
+forces_k222_full_singlet_start_relax 1
+forces_k222_symmetry_singlet_start_relax 1
+forces_nokp_triplet_fixed 1
+forces_gamma_triplet_fixed 1
+forces_k222_full_triplet_fixed 1
+forces_k222_symmetry_triplet_fixed 1
+no_added_mos_nokp 1
+no_added_mos_gamma 1

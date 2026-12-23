@@ -1,0 +1,19 @@
+outputs_current_master O2: 6 right, 14 wrong
+outputs_current_master CH3: 8 right, 6 wrong
+outputs_current_master H2O: 8 right, 6 wrong
+outputs_current_master Fe: 1 not converged, 10 reference not converged, 4 right, 5 wrong
+outputs_current_master Ni: 20 reference not converged
+outputs_current_master MnO: 20 reference not converged
+outputs_current_master Si: 8 right, 6 wrong
+outputs_current_master Al: 7 not converged, 2 right, 5 wrong
+outputs_current_master TOTAL 136: {'wrong': 42, 'right': 36, 'reference not converged': 50, 'not converged': 8}
+outputs_pull_request O2: 20 right
+outputs_pull_request CH3: 14 right
+outputs_pull_request H2O: 14 right
+outputs_pull_request Fe: 2 other solution with lower energy, 10 reference not converged, 8 right
+outputs_pull_request Ni: 20 reference not converged
+outputs_pull_request MnO: 20 reference not converged
+outputs_pull_request Si: 14 right
+outputs_pull_request Al: 14 right
+outputs_pull_request TOTAL 136: {'right': 84, 'reference not converged': 50, 'other solution with lower energy': 2}
+identical 229 of 229; different: []
