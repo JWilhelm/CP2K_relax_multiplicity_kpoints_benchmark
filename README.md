@@ -59,7 +59,8 @@ With k-points reduced by the crystal symmetry and without smearing, a metal can 
 level at a k-point and at all its equivalent k-points can only be filled together. Example: `Fe_m9_k222_symmetry_fixed` has 32.23
 instead of 32 electrons on the current CP2K master, without a message. The fix does not change this; with
 `RELAX_MULTIPLICITY` a warning now names it and recommends smearing. A second pull request keeps the right number of electrons with
-`RELAX_MULTIPLICITY`: see [electron_number](electron_number/README.md).
+`RELAX_MULTIPLICITY`: see [iron_and_nickel_oxide](iron_and_nickel_oxide/README.md) for FeO and NiO and [electron_number](electron_number/README.md)
+for small test systems.
 
 ## Further checks (`inputs_further_checks/`, written after the first results)
 

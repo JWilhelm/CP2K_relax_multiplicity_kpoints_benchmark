@@ -1,0 +1,1815 @@
+ DBCSR| CPU Multiplication driver                                           XSMM (U)
+ DBCSR| Multrec recursion limit                                              512 (U)
+ DBCSR| Multiplication stack size                                           1000 (D)
+ DBCSR| Maximum elements for images                                    UNLIMITED (U)
+ DBCSR| Multiplicative factor virtual images                                   1 (U)
+ DBCSR| Use multiplication densification                                       T (D)
+ DBCSR| Multiplication size stacks                                             3 (U)
+ DBCSR| Use memory pool for CPU allocation                                     F (U)
+ DBCSR| Number of 3D layers                                               SINGLE (U)
+ DBCSR| Use MPI memory allocation                                              F (U)
+ DBCSR| Use RMA algorithm                                                      F (U)
+ DBCSR| Use Communication thread                                               T (U)
+ DBCSR| Communication thread load                                             87 (D)
+ DBCSR| MPI: My process id                                                     0
+ DBCSR| MPI: Number of processes                                               1
+ DBCSR| OMP: Current number of threads                                         1
+ DBCSR| OMP: Max number of threads                                             1
+ DBCSR| Split modifier for TAS multiplication algorithm                  1.0E+00 (U)
+
+
+  **** **** ******  **  PROGRAM STARTED AT               2026-12-25 13:45:13.619
+ ***** ** ***  *** **   PROGRAM STARTED ON                              n2login2
+ **    ****   ******    PROGRAM STARTED BY                              user
+ ***** **    ** ** **   PROGRAM PROCESS ID                               1244513
+  **** **  *******  **  PROGRAM STARTED IN /scratch/...
+
+ CP2K| version string:                 CP2K version 2026.2 (Development Version)
+ CP2K| source code revision number:                                      cff86bb
+ CP2K| cp2kflags: omp libint fftw3 libxc libxc_gpu elpa parallel scalapack mpi_f
+ CP2K|            08 libxs libxsmm spglib openblas libdftd4 s_dftd3 mctc-lib tbl
+ CP2K|            lite libvori libbqb greenx libwignernj
+ CP2K| is freely available from                            https://www.cp2k.org/
+ CP2K| Program compiled at                                   2026-12-25 13:34:20
+ CP2K| Program compiled on                                                      
+ CP2K| Program compiled with                                  GCC version 14.3.0
+ CP2K| Program compiled for                                               x86_64
+ CP2K| Program compiled in    /scratch/...
+ CP2K| Program executable     /scratch/...
+ CP2K| Data directory path    /scratch/...
+ CP2K| Input file name        /scratch/...
+
+ GLOBAL| Force Environment number                                              1
+ GLOBAL| Basis set file name                                        BASIS_MOLOPT
+ GLOBAL| Potential file name                                      GTH_POTENTIALS
+ GLOBAL| MM Potential file name                                     MM_POTENTIAL
+ GLOBAL| Coordinate file name                                      __STD_INPUT__
+ GLOBAL| Method name                                                        CP2K
+ GLOBAL| Project name                                                FeO_m3_k444
+ GLOBAL| Run type                                                         ENERGY
+ GLOBAL| FFT library                                                     DEFAULT
+ GLOBAL| Diagonalization library                                            ELPA
+ GLOBAL| Cholesky decomposition library                                ScaLAPACK
+ GLOBAL| DGEMM library                                                      BLAS
+ GLOBAL| Minimum matrix order for ELPA usage                                  64
+ GLOBAL| Orthonormality check for eigenvectors                          DISABLED
+ GLOBAL| Matrix multiplication library                                 ScaLAPACK
+ GLOBAL| All-to-all communication in single precision                          F
+ GLOBAL| Grid backend                                                       AUTO
+ GLOBAL| Global print level                                               MEDIUM
+ GLOBAL| MPI I/O enabled                                                       T
+ GLOBAL| Total number of message passing processes                             1
+ GLOBAL| Number of distributed systems (nodes)                                 1
+ GLOBAL| Number of threads for this process                                    1
+ GLOBAL| This output is from process                                           0
+ GLOBAL| OpenMP stack size per thread (OMP_STACKSIZE)                    default
+ GLOBAL| CPU model name                          AMD EPYC 7763 64-Core Processor
+ GLOBAL| CPUID                                                              1002
+
+ MEMORY| system memory details [Kb]
+ MEMORY|                        rank 0           min           max       average
+ MEMORY| MemTotal            527465920     527465920     527465920     527465920
+ MEMORY| MemFree             416475104     416475104     416475104     416475104
+ MEMORY| Buffers                439168        439168        439168        439168
+ MEMORY| Cached               67083768      67083768      67083768      67083768
+ MEMORY| Slab                 20695360      20695360      20695360      20695360
+ MEMORY| SReclaimable          9914972       9914972       9914972       9914972
+ MEMORY| MemLikelyFree       487575344     487575344     487575344     487575344
+
+ GLOBAL| FFT backend in use                                                 FFTW
+ GLOBAL| FFTW guru interface                                                   T
+
+ *** Fundamental physical constants (SI units) ***
+
+ *** Literature: B. J. Mohr and B. N. Taylor,
+ ***             CODATA recommended values of the fundamental physical
+ ***             constants: 2006, Web Version 5.1
+ ***             http://physics.nist.gov/constants
+
+ Speed of light in vacuum (c) [m/s]                         2.99792458000000E+08
+ Magnetic constant or permeability of vacuum [N/A**2]       1.25663706143592E-06
+ Electric constant or permittivity of vacuum [F/m]          8.85418781762039E-12
+ Planck constant (h) [J*s]                                  6.62606896000000E-34
+ Planck constant (h-bar) [J*s]                              1.05457162825177E-34
+ Elementary charge [C]                                      1.60217648700000E-19
+ Electron mass [kg]                                         9.10938215000000E-31
+ Electron g factor [ ]                                     -2.00231930436220E+00
+ Proton mass [kg]                                           1.67262163700000E-27
+ Fine-structure constant                                    7.29735253760000E-03
+ Rydberg constant [1/m]                                     1.09737315685270E+07
+ Avogadro constant [1/mol]                                  6.02214179000000E+23
+ Boltzmann constant [J/K]                                   1.38065040000000E-23
+ Atomic mass unit (u) [kg]                                  1.66053878200000E-27
+ Bohr radius [m]                                            5.29177208590000E-11
+
+ *** Conversion factors ***
+
+ [u] -> [a.u.]                                              1.82288848426455E+03
+ [c] -> [a.u.]                                              1.37035999679000E+02
+ [Angstrom] -> [Bohr] = [a.u.]                              1.88972613288564E+00
+ [a.u.] = [Bohr] -> [Angstrom]                              5.29177208590000E-01
+ [a.u.] -> [s]                                              2.41888432650478E-17
+ [a.u.] -> [fs]                                             2.41888432650478E-02
+ [a.u.] -> [J]                                              4.35974393937059E-18
+ [a.u.] -> [N]                                              8.23872205491840E-08
+ [a.u.] -> [K]                                              3.15774647902944E+05
+ [a.u.] -> [kJ/mol]                                         2.62549961709828E+03
+ [a.u.] -> [kcal/mol]                                       6.27509468713739E+02
+ [a.u.] -> [Pa]                                             2.94210107994716E+13
+ [a.u.] -> [bar]                                            2.94210107994716E+08
+ [a.u.] -> [atm]                                            2.90362800883016E+08
+ [a.u.] -> [m/s]                                            2.18769125413964E+06
+ [a.u.] -> [Angstrom/fs]                                    2.18769125413964E+01
+ [a.u.] -> [eV]                                             2.72113838565563E+01
+ [a.u.] -> [Hz]                                             6.57968392072181E+15
+ [a.u.] -> [1/cm] (wave numbers)                            2.19474631370540E+05
+ [a.u./Bohr**2] -> [1/cm]                                   5.14048714338585E+03
+ 
+
+ *** WARNING in cell_methods.F:547 :: CELL%CANONICALIZE AUTO keeps the     ***
+ *** general input cell orientation. The cell matrix is not a lower        ***
+ *** triangle and does not conform to the program convention that A lies   ***
+ *** along the X-axis and B is in the XY plane. Set CELL%CANONICALIZE TRUE ***
+ *** to explicitly transform the cell and supported cell-dependent input   ***
+ *** to the canonical internal frame.                                      ***
+
+
+ CELL| Volume [angstrom^3]:                                            20.295684
+ CELL| Vector a [angstrom]:       0.000     2.165     2.165   |a| =     3.061772
+ CELL| Vector b [angstrom]:       2.165     0.000     2.165   |b| =     3.061772
+ CELL| Vector c [angstrom]:       2.165     2.165     0.000   |c| =     3.061772
+ CELL| Angle (b,c), alpha [degree]:                                    60.000000
+ CELL| Angle (a,c), beta  [degree]:                                    60.000000
+ CELL| Angle (a,b), gamma [degree]:                                    60.000000
+ CELL| Numerically orthorhombic:                                              NO
+ CELL| Periodicity                                                           XYZ
+
+ CELL_REF| Volume [angstrom^3]:                                        20.295684
+ CELL_REF| Vector a [angstrom     0.000     2.165     2.165   |a| =     3.061772
+ CELL_REF| Vector b [angstrom     2.165     0.000     2.165   |b| =     3.061772
+ CELL_REF| Vector c [angstrom     2.165     2.165     0.000   |c| =     3.061772
+ CELL_REF| Angle (b,c), alpha [degree]:                                60.000000
+ CELL_REF| Angle (a,c), beta  [degree]:                                60.000000
+ CELL_REF| Angle (a,b), gamma [degree]:                                60.000000
+ CELL_REF| Numerically orthorhombic:                                          NO
+ CELL_REF| Periodicity                                                       XYZ
+
+ GENERATE|  Preliminary Number of Bonds generated:                             0
+ GENERATE|  Achieved consistency in connectivity generation.
+
+ *** WARNING in kpoint_types.F:1051 :: Full atomic k-point symmetry was    ***
+ *** requested for a cell matrix that does not follow the CP2K             ***
+ *** lower-triangular convention. Falling back to                          ***
+ *** KPOINTS%INVERSION_SYMMETRY_ONLY. Use ABC/ALPHA_BETA_GAMMA or          ***
+ *** canonical A/B/C vectors to enable full point-group k-point reduction. ***
+
+
+ *******************************************************************************
+ *******************************************************************************
+ **                                                                           **
+ **     #####                         ##              ##                      **
+ **    ##   ##            ##          ##              ##                      **
+ **   ##     ##                       ##            ######                    **
+ **   ##     ##  ##   ##  ##   #####  ##  ##   ####   ##    #####    #####    **
+ **   ##     ##  ##   ##  ##  ##      ## ##   ##      ##   ##   ##  ##   ##   **
+ **   ##  ## ##  ##   ##  ##  ##      ####     ###    ##   ######   ######    **
+ **    ##  ###   ##   ##  ##  ##      ## ##      ##   ##   ##       ##        **
+ **     #######   #####   ##   #####  ##  ##  ####    ##    #####   ##        **
+ **           ##                                                    ##        **
+ **                                                                           **
+ **                                                ... make the atoms dance   **
+ **                                                                           **
+ **            Copyright (C) by CP2K developers group (2000-2026)             **
+ **                      J. Chem. Phys. 152, 194103 (2020)                    **
+ **                                                                           **
+ *******************************************************************************
+
+ *** WARNING in qs_environment.F:2508 :: Kpoints: Different number of MOs   ***
+ *** requested. The number of beta MOs will be set to the number alpha MOs. ***
+
+
+ DFT| Spin unrestricted (spin-polarized) Kohn-Sham calculation               UKS
+ DFT| Multiplicity                                                             3
+ DFT| Number of spin states                                                    2
+ DFT| Charge                                                                   0
+ DFT| Self-interaction correction (SIC)                                       NO
+ DFT| Cutoffs: density                                              1.000000E-10
+ DFT|          gradient                                             1.000000E-10
+ DFT|          tau                                                  1.000000E-10
+ DFT|          cutoff_smoothing_range                               0.000000E+00
+ DFT| XC density smoothing                                                  NONE
+ DFT| XC derivatives                                                          PW
+
+ FUNCTIONAL| PBE:
+ FUNCTIONAL| J.P.Perdew, K.Burke, M.Ernzerhof, Phys. Rev. Letter, vol. 77, n 18,
+ FUNCTIONAL|  pp. 3865-3868, (1996) {spin polarized}                            
+
+
+ QS| Method:                                                                 GPW
+ QS| Density plane wave grid type                        NON-SPHERICAL FULLSPACE
+ QS| Number of grid levels:                                                    4
+ QS| Density cutoff [a.u.]:                                                300.0
+ QS| Multi grid cutoff [a.u.]: 1) grid level                               300.0
+ QS|                           2) grid level                               100.0
+ QS|                           3) grid level                                33.3
+ QS|                           4) grid level                                11.1
+ QS| Grid level progression factor:                                          3.0
+ QS| Relative density cutoff [a.u.]:                                        30.0
+ QS| Interaction thresholds: eps_pgf_orb:                                1.0E-06
+ QS|                         eps_filter_matrix:                          0.0E+00
+ QS|                         eps_core_charge:                            1.0E-14
+ QS|                         eps_rho_gspace:                             1.0E-12
+ QS|                         eps_rho_rspace:                             1.0E-12
+ QS|                         eps_gvg_rspace:                             1.0E-06
+ QS|                         eps_ppl:                                    1.0E-02
+ QS|                         eps_ppnl:                                   1.0E-08
+
+
+ ATOMIC KIND INFORMATION
+
+  1. Atomic kind: Fe                                    Number of atoms:       1
+
+     Orbital Basis Set                                    DZVP-MOLOPT-SR-GTH-q16
+
+       Number of orbital shell sets:                                           1
+       Number of orbital shells:                                               8
+       Number of primitive Cartesian functions:                                6
+       Number of Cartesian basis functions:                                   31
+       Number of spherical basis functions:                                   26
+       Norm type:                                                              2
+
+       Normalised Cartesian orbitals:
+
+                        Set   Shell   Orbital            Exponent    Coefficient
+
+                          1       1    2s                8.424366      -0.545589
+                                                         4.825220      -0.832336
+                                                         2.198939       0.958990
+                                                         0.891661       0.416271
+                                                         0.316231       0.012631
+                                                         0.103474      -0.013505
+
+                          1       2    3s                8.424366      -0.106056
+                                                         4.825220      -0.104587
+                                                         2.198939       0.052318
+                                                         0.891661      -0.169042
+                                                         0.316231       0.061854
+                                                         0.103474       0.122891
+
+                          1       3    4s                8.424366      -0.333477
+                                                         4.825220      -0.289267
+                                                         2.198939      -0.125861
+                                                         0.891661      -1.004000
+                                                         0.316231       0.780774
+                                                         0.103474      -0.187846
+
+                          1       4    3px               8.424366      -1.658234
+                                                         4.825220       1.618912
+                                                         2.198939       1.969078
+                                                         0.891661       0.523780
+                                                         0.316231       0.024574
+                                                         0.103474      -0.000798
+                          1       4    3py               8.424366      -1.658234
+                                                         4.825220       1.618912
+                                                         2.198939       1.969078
+                                                         0.891661       0.523780
+                                                         0.316231       0.024574
+                                                         0.103474      -0.000798
+                          1       4    3pz               8.424366      -1.658234
+                                                         4.825220       1.618912
+                                                         2.198939       1.969078
+                                                         0.891661       0.523780
+                                                         0.316231       0.024574
+                                                         0.103474      -0.000798
+
+                          1       5    4px               8.424366      -0.105249
+                                                         4.825220      -0.126123
+                                                         2.198939      -0.349657
+                                                         0.891661      -0.133470
+                                                         0.316231       0.170554
+                                                         0.103474       0.054381
+                          1       5    4py               8.424366      -0.105249
+                                                         4.825220      -0.126123
+                                                         2.198939      -0.349657
+                                                         0.891661      -0.133470
+                                                         0.316231       0.170554
+                                                         0.103474       0.054381
+                          1       5    4pz               8.424366      -0.105249
+                                                         4.825220      -0.126123
+                                                         2.198939      -0.349657
+                                                         0.891661      -0.133470
+                                                         0.316231       0.170554
+                                                         0.103474       0.054381
+
+                          1       6    4dx2              8.424366       7.918298
+                                                         4.825220       5.112663
+                                                         2.198939       2.118663
+                                                         0.891661       0.465004
+                                                         0.316231       0.065856
+                                                         0.103474       0.002769
+                          1       6    4dxy              8.424366      13.714895
+                                                         4.825220       8.855393
+                                                         2.198939       3.669632
+                                                         0.891661       0.805411
+                                                         0.316231       0.114066
+                                                         0.103474       0.004796
+                          1       6    4dxz              8.424366      13.714895
+                                                         4.825220       8.855393
+                                                         2.198939       3.669632
+                                                         0.891661       0.805411
+                                                         0.316231       0.114066
+                                                         0.103474       0.004796
+                          1       6    4dy2              8.424366       7.918298
+                                                         4.825220       5.112663
+                                                         2.198939       2.118663
+                                                         0.891661       0.465004
+                                                         0.316231       0.065856
+                                                         0.103474       0.002769
+                          1       6    4dyz              8.424366      13.714895
+                                                         4.825220       8.855393
+                                                         2.198939       3.669632
+                                                         0.891661       0.805411
+                                                         0.316231       0.114066
+                                                         0.103474       0.004796
+                          1       6    4dz2              8.424366       7.918298
+                                                         4.825220       5.112663
+                                                         2.198939       2.118663
+                                                         0.891661       0.465004
+                                                         0.316231       0.065856
+                                                         0.103474       0.002769
+
+                          1       7    5dx2              8.424366      -4.223614
+                                                         4.825220      -1.970584
+                                                         2.198939      -1.543490
+                                                         0.891661      -0.041381
+                                                         0.316231       0.082821
+                                                         0.103474       0.021964
+                          1       7    5dxy              8.424366      -7.315513
+                                                         4.825220      -3.413151
+                                                         2.198939      -2.673404
+                                                         0.891661      -0.071673
+                                                         0.316231       0.143450
+                                                         0.103474       0.038042
+                          1       7    5dxz              8.424366      -7.315513
+                                                         4.825220      -3.413151
+                                                         2.198939      -2.673404
+                                                         0.891661      -0.071673
+                                                         0.316231       0.143450
+                                                         0.103474       0.038042
+                          1       7    5dy2              8.424366      -4.223614
+                                                         4.825220      -1.970584
+                                                         2.198939      -1.543490
+                                                         0.891661      -0.041381
+                                                         0.316231       0.082821
+                                                         0.103474       0.021964
+                          1       7    5dyz              8.424366      -7.315513
+                                                         4.825220      -3.413151
+                                                         2.198939      -2.673404
+                                                         0.891661      -0.071673
+                                                         0.316231       0.143450
+                                                         0.103474       0.038042
+                          1       7    5dz2              8.424366      -4.223614
+                                                         4.825220      -1.970584
+                                                         2.198939      -1.543490
+                                                         0.891661      -0.041381
+                                                         0.316231       0.082821
+                                                         0.103474       0.021964
+
+                          1       8    5fx3              8.424366      -1.141046
+                                                         4.825220       0.521593
+                                                         2.198939      -0.648365
+                                                         0.891661      -0.481511
+                                                         0.316231      -0.065954
+                                                         0.103474       0.007610
+                          1       8    5fx2y             8.424366      -2.551456
+                                                         4.825220       1.166317
+                                                         2.198939      -1.449789
+                                                         0.891661      -1.076690
+                                                         0.316231      -0.147477
+                                                         0.103474       0.017017
+                          1       8    5fx2z             8.424366      -2.551456
+                                                         4.825220       1.166317
+                                                         2.198939      -1.449789
+                                                         0.891661      -1.076690
+                                                         0.316231      -0.147477
+                                                         0.103474       0.017017
+                          1       8    5fxy2             8.424366      -2.551456
+                                                         4.825220       1.166317
+                                                         2.198939      -1.449789
+                                                         0.891661      -1.076690
+                                                         0.316231      -0.147477
+                                                         0.103474       0.017017
+                          1       8    5fxyz             8.424366      -4.419252
+                                                         4.825220       2.020120
+                                                         2.198939      -2.511108
+                                                         0.891661      -1.864883
+                                                         0.316231      -0.255438
+                                                         0.103474       0.029474
+                          1       8    5fxz2             8.424366      -2.551456
+                                                         4.825220       1.166317
+                                                         2.198939      -1.449789
+                                                         0.891661      -1.076690
+                                                         0.316231      -0.147477
+                                                         0.103474       0.017017
+                          1       8    5fy3              8.424366      -1.141046
+                                                         4.825220       0.521593
+                                                         2.198939      -0.648365
+                                                         0.891661      -0.481511
+                                                         0.316231      -0.065954
+                                                         0.103474       0.007610
+                          1       8    5fy2z             8.424366      -2.551456
+                                                         4.825220       1.166317
+                                                         2.198939      -1.449789
+                                                         0.891661      -1.076690
+                                                         0.316231      -0.147477
+                                                         0.103474       0.017017
+                          1       8    5fyz2             8.424366      -2.551456
+                                                         4.825220       1.166317
+                                                         2.198939      -1.449789
+                                                         0.891661      -1.076690
+                                                         0.316231      -0.147477
+                                                         0.103474       0.017017
+                          1       8    5fz3              8.424366      -1.141046
+                                                         4.825220       0.521593
+                                                         2.198939      -0.648365
+                                                         0.891661      -0.481511
+                                                         0.316231      -0.065954
+                                                         0.103474       0.007610
+
+       Atomic covalent radius [Angstrom]:                                  1.170
+
+       Atomic van der Waals radius [Angstrom]:                             1.510
+
+     GTH Potential information for                                   GTH-PBE-q16
+
+       Description:                       Goedecker-Teter-Hutter pseudopotential
+                                           Goedecker et al., PRB 54, 1703 (1996)
+                                          Hartwigsen et al., PRB 58, 3641 (1998)
+                                                      Krack, TCA 114, 145 (2005)
+
+       Gaussian exponent of the core charge distribution:               3.858025
+       Electronic configuration (s p d ...):                           4   6   6
+
+       Parameters of the local part of the GTH pseudopotential:
+
+                          rloc        C1          C2          C3          C4
+                        0.360000    6.756789   -0.228833
+
+       Parameters of the non-local part of the GTH pseudopotential:
+
+                   l      r(l)      h(i,j,l)
+
+                   0    0.278263    0.629506    7.913132
+                                    7.913132  -10.215810
+                   1    0.251383   -7.932133    7.697079
+                                    7.697079   -9.107307
+                   2    0.222856  -12.385799
+
+  2. Atomic kind: O                                     Number of atoms:       1
+
+     Orbital Basis Set                                     DZVP-MOLOPT-SR-GTH-q6
+
+       Number of orbital shell sets:                                           1
+       Number of orbital shells:                                               5
+       Number of primitive Cartesian functions:                                5
+       Number of Cartesian basis functions:                                   14
+       Number of spherical basis functions:                                   13
+       Norm type:                                                              2
+
+       Normalised Cartesian orbitals:
+
+                        Set   Shell   Orbital            Exponent    Coefficient
+
+                          1       1    2s               10.389228       0.396646
+                                                         3.849621       0.208811
+                                                         1.388401      -0.301641
+                                                         0.496955      -0.274061
+                                                         0.162492      -0.033677
+
+                          1       2    3s               10.389228       0.303673
+                                                         3.849621       0.240943
+                                                         1.388401      -0.313066
+                                                         0.496955      -0.043055
+                                                         0.162492       0.213991
+
+                          1       3    3px              10.389228      -1.530415
+                                                         3.849621      -1.371928
+                                                         1.388401      -0.761951
+                                                         0.496955      -0.253695
+                                                         0.162492      -0.035541
+                          1       3    3py              10.389228      -1.530415
+                                                         3.849621      -1.371928
+                                                         1.388401      -0.761951
+                                                         0.496955      -0.253695
+                                                         0.162492      -0.035541
+                          1       3    3pz              10.389228      -1.530415
+                                                         3.849621      -1.371928
+                                                         1.388401      -0.761951
+                                                         0.496955      -0.253695
+                                                         0.162492      -0.035541
+
+                          1       4    4px              10.389228      -0.565392
+                                                         3.849621      -0.038231
+                                                         1.388401      -0.382373
+                                                         0.496955       0.179070
+                                                         0.162492       0.122714
+                          1       4    4py              10.389228      -0.565392
+                                                         3.849621      -0.038231
+                                                         1.388401      -0.382373
+                                                         0.496955       0.179070
+                                                         0.162492       0.122714
+                          1       4    4pz              10.389228      -0.565392
+                                                         3.849621      -0.038231
+                                                         1.388401      -0.382373
+                                                         0.496955       0.179070
+                                                         0.162492       0.122714
+
+                          1       5    4dx2             10.389228       1.867377
+                                                         3.849621       0.670994
+                                                         1.388401       1.353441
+                                                         0.496955       0.273538
+                                                         0.162492       0.006620
+                          1       5    4dxy             10.389228       3.234392
+                                                         3.849621       1.162195
+                                                         1.388401       2.344229
+                                                         0.496955       0.473781
+                                                         0.162492       0.011466
+                          1       5    4dxz             10.389228       3.234392
+                                                         3.849621       1.162195
+                                                         1.388401       2.344229
+                                                         0.496955       0.473781
+                                                         0.162492       0.011466
+                          1       5    4dy2             10.389228       1.867377
+                                                         3.849621       0.670994
+                                                         1.388401       1.353441
+                                                         0.496955       0.273538
+                                                         0.162492       0.006620
+                          1       5    4dyz             10.389228       3.234392
+                                                         3.849621       1.162195
+                                                         1.388401       2.344229
+                                                         0.496955       0.473781
+                                                         0.162492       0.011466
+                          1       5    4dz2             10.389228       1.867377
+                                                         3.849621       0.670994
+                                                         1.388401       1.353441
+                                                         0.496955       0.273538
+                                                         0.162492       0.006620
+
+       Atomic covalent radius [Angstrom]:                                  0.730
+
+       Atomic van der Waals radius [Angstrom]:                             1.520
+
+     GTH Potential information for                                    GTH-PBE-q6
+
+       Description:                       Goedecker-Teter-Hutter pseudopotential
+                                           Goedecker et al., PRB 54, 1703 (1996)
+                                          Hartwigsen et al., PRB 58, 3641 (1998)
+                                                      Krack, TCA 114, 145 (2005)
+
+       Gaussian exponent of the core charge distribution:               8.360253
+       Electronic configuration (s p d ...):                               2   4
+
+       Parameters of the local part of the GTH pseudopotential:
+
+                          rloc        C1          C2          C3          C4
+                        0.244554  -16.667215    2.487311
+
+       Parameters of the non-local part of the GTH pseudopotential:
+
+                   l      r(l)      h(i,j,l)
+
+                   0    0.220956   18.337458
+                   1    0.211332
+
+
+ MOLECULE KIND INFORMATION
+
+
+ All atoms are their own molecule, skipping detailed information
+
+
+ TOTAL NUMBERS AND MAXIMUM NUMBERS
+
+  Total number of            - Atomic kinds:                                   2
+                             - Atoms:                                          2
+                             - Shell sets:                                     2
+                             - Shells:                                        13
+                             - Primitive Cartesian functions:                 11
+                             - Cartesian basis functions:                     45
+                             - Spherical basis functions:                     39
+
+  Maximum angular momentum of- Orbital basis functions:                        3
+                             - Local part of the GTH pseudopotential:          2
+                             - Non-local part of the GTH pseudopotential:      3
+
+
+ MODULE QUICKSTEP: ATOMIC COORDINATES IN ANGSTROM
+
+   Atom Kind Element         X             Y             Z       Z(eff)     Mass
+      1    1 Fe   26      0.000000      0.000000      0.000000  16.0000  55.8450
+      2    2 O     8      2.165000      2.165000      2.165000   6.0000  15.9994
+
+
+
+ SCF PARAMETERS         Density guess:                                    ATOMIC
+                        --------------------------------------------------------
+                        max_scf:                                             200
+                        max_scf_history:                                       0
+                        max_diis:                                              4
+                        --------------------------------------------------------
+                        eps_scf:                                        1.00E-07
+                        eps_scf_history:                                0.00E+00
+                        eps_diis:                                       1.00E-01
+                        eps_eigval:                                     1.00E-05
+                        --------------------------------------------------------
+                        level_shift [a.u.]:                             0.000000
+                        SCF update method:                                MIXING
+                        added MOs                                        10   10
+                        --------------------------------------------------------
+                        Mixing method:                            BROYDEN_MIXING
+                                                charge density mixing in g-space
+                        --------------------------------------------------------
+                        No outer SCF
+
+ PW_GRID| Information for grid number                                          1
+ PW_GRID| Cutoff [a.u.]                                                    300.0
+ PW_GRID| spherical cutoff:                                                   NO
+ PW_GRID|   Bounds   1            -22      22                Points:          45
+ PW_GRID|   Bounds   2            -22      22                Points:          45
+ PW_GRID|   Bounds   3            -22      22                Points:          45
+ PW_GRID| Volume element (a.u.^3)  0.1503E-02     Volume (a.u.^3)       136.9621
+ PW_GRID| Grid span                                                    FULLSPACE
+
+ PW_GRID| Information for grid number                                          2
+ PW_GRID| Number of the reference grid                                         1
+ PW_GRID| Cutoff [a.u.]                                                    100.0
+ PW_GRID| spherical cutoff:                                                   NO
+ PW_GRID|   Bounds   1            -13      13                Points:          27
+ PW_GRID|   Bounds   2            -13      13                Points:          27
+ PW_GRID|   Bounds   3            -13      13                Points:          27
+ PW_GRID| Volume element (a.u.^3)  0.6958E-02     Volume (a.u.^3)       136.9621
+ PW_GRID| Grid span                                                    FULLSPACE
+
+ PW_GRID| Information for grid number                                          3
+ PW_GRID| Number of the reference grid                                         1
+ PW_GRID| Cutoff [a.u.]                                                     33.3
+ PW_GRID| spherical cutoff:                                                   NO
+ PW_GRID|   Bounds   1             -7       7                Points:          15
+ PW_GRID|   Bounds   2             -7       7                Points:          15
+ PW_GRID|   Bounds   3             -7       7                Points:          15
+ PW_GRID| Volume element (a.u.^3)  0.4058E-01     Volume (a.u.^3)       136.9621
+ PW_GRID| Grid span                                                    FULLSPACE
+
+ PW_GRID| Information for grid number                                          4
+ PW_GRID| Number of the reference grid                                         1
+ PW_GRID| Cutoff [a.u.]                                                     11.1
+ PW_GRID| spherical cutoff:                                                   NO
+ PW_GRID|   Bounds   1             -4       4                Points:           9
+ PW_GRID|   Bounds   2             -4       4                Points:           9
+ PW_GRID|   Bounds   3             -4       4                Points:           9
+ PW_GRID| Volume element (a.u.^3)  0.1879         Volume (a.u.^3)       136.9621
+ PW_GRID| Grid span                                                    FULLSPACE
+
+ POISSON| Solver                                                        PERIODIC
+ POISSON| Periodicity                                                        XYZ
+
+ RS_GRID| Information for grid number                                          1
+ RS_GRID|   Bounds   1            -22      22                Points:          45
+ RS_GRID|   Bounds   2            -22      22                Points:          45
+ RS_GRID|   Bounds   3            -22      22                Points:          45
+
+ RS_GRID| Information for grid number                                          2
+ RS_GRID|   Bounds   1            -13      13                Points:          27
+ RS_GRID|   Bounds   2            -13      13                Points:          27
+ RS_GRID|   Bounds   3            -13      13                Points:          27
+
+ RS_GRID| Information for grid number                                          3
+ RS_GRID|   Bounds   1             -7       7                Points:          15
+ RS_GRID|   Bounds   2             -7       7                Points:          15
+ RS_GRID|   Bounds   3             -7       7                Points:          15
+
+ RS_GRID| Information for grid number                                          4
+ RS_GRID|   Bounds   1             -4       4                Points:           9
+ RS_GRID|   Bounds   2             -4       4                Points:           9
+ RS_GRID|   Bounds   3             -4       4                Points:           9
+
+ *******************************************************************************
+                                    Kpoints
+ *******************************************************************************
+ BRILLOUIN| K-point scheme                                        Monkhorst-Pack
+ BRILLOUIN| K-Point grid                                             4    4    4
+ BRILLOUIN| Gamma-centered k-point mesh                                     ON
+ BRILLOUIN| K-point symmetry accuracy                               0.100000E-05
+ BRILLOUIN| K-Point point group symmetrization                                ON
+ BRILLOUIN| Restrict symmetry to inversion                                    ON
+ BRILLOUIN| Wavefunction type                                            COMPLEX
+ BRILLOUIN| Number of k-points                                                36
+ *******************************************************************************
+
+ Extrapolation method: initial_guess
+
+ Atomic guess: The first density matrix is obtained in terms of atomic orbitals
+               and electronic configurations assigned to each atomic kind
+
+ Guess for atomic kind: Fe
+
+ Electronic structure
+    Total number of core electrons                                         10.00
+    Total number of valence electrons                                      16.00
+    Total number of electrons                                              26.00
+    Multiplicity                                                   not specified
+    S   [  2.00  2.00] 2.00  2.00
+    P   [  6.00] 6.00
+    D      6.00
+
+
+ *******************************************************************************
+                  Iteration          Convergence                     Energy [au]
+ *******************************************************************************
+                          1         14.7298                    -106.856507730108
+                          2         2.03640                    -120.266014292353
+                          3         2.34315                    -122.355221494164
+                          4        0.515764                    -122.814070968459
+                          5        0.283969E-01                -122.843067516310
+                          6        0.532192E-03                -122.843168247025
+                          7        0.480061E-04                -122.843168280654
+                          8        0.137447E-04                -122.843168280910
+                          9        0.603615E-07                -122.843168280933
+
+ Energy components [Hartree]           Total Energy ::         -122.843168280933
+                                        Band Energy ::          -21.618389017888
+                                     Kinetic Energy ::           66.658713191137
+                                   Potential Energy ::         -189.501881472070
+                                      Virial (-V/T) ::            2.842867382223
+                                        Core Energy ::         -215.429567167069
+                                          XC Energy ::          -12.618658017622
+                                     Coulomb Energy ::          105.205056903759
+                       Total Pseudopotential Energy ::         -282.193518556190
+                       Local Pseudopotential Energy ::         -259.343245965568
+                    Nonlocal Pseudopotential Energy ::          -22.850272590622
+                                        Confinement ::            1.052381979843
+
+ Orbital energies  State     L     Occupation   Energy[a.u.]          Energy[eV]
+
+                       1     0          2.000      -3.484145          -94.808401
+                       2     0          2.000      -0.149601           -4.070863
+
+                       1     1          6.000      -2.152736          -58.578928
+
+                       1     2          6.000      -0.239080           -6.505698
+
+
+ Total Electron Density at R=0:                                         0.008739
+
+ Guess for atomic kind: O
+
+ Electronic structure
+    Total number of core electrons                                          2.00
+    Total number of valence electrons                                       6.00
+    Total number of electrons                                               8.00
+    Multiplicity                                                   not specified
+    S   [  2.00] 2.00
+    P      4.00
+
+
+ *******************************************************************************
+                  Iteration          Convergence                     Energy [au]
+ *******************************************************************************
+                          1        0.702811                     -15.577904332270
+                          2        0.612408                     -15.588447180504
+                          3        0.955344E-02                 -15.655871208406
+                          4        0.223754E-02                 -15.655885053552
+                          5        0.157183E-02                 -15.655885461027
+                          6        0.124953E-02                 -15.655885607150
+                          7        0.312011E-06                 -15.655885858066
+
+ Energy components [Hartree]           Total Energy ::          -15.655885858066
+                                        Band Energy ::           -2.983128125584
+                                     Kinetic Energy ::           11.754765134683
+                                   Potential Energy ::          -27.410650992749
+                                      Virial (-V/T) ::            2.331875684345
+                                        Core Energy ::          -26.153522949072
+                                          XC Energy ::           -3.157392363346
+                                     Coulomb Energy ::           13.655029454351
+                       Total Pseudopotential Energy ::          -37.943026860963
+                       Local Pseudopotential Energy ::          -39.220419683052
+                    Nonlocal Pseudopotential Energy ::            1.277392822089
+                                        Confinement ::            0.347387772086
+
+ Orbital energies  State     L     Occupation   Energy[a.u.]          Energy[eV]
+
+                       1     0          2.000      -0.861522          -23.443215
+
+                       1     1          4.000      -0.315021           -8.572154
+
+
+ Total Electron Density at R=0:                                         0.000093
+
+ Spin 1
+ Re-scaling the density matrix to get the right number of electrons for spin 1
+                  # Electrons              Trace(P)               Scaling factor
+                           12                11.000                        1.091
+
+ Spin 2
+ Re-scaling the density matrix to get the right number of electrons for spin 2
+                  # Electrons              Trace(P)               Scaling factor
+                           10                11.000                        0.909
+
+ Spin 1
+
+ Number of electrons:                                                         12
+ Number of occupied orbitals:                                                 12
+ Number of molecular orbitals:                                                22
+
+ Spin 2
+
+ Number of electrons:                                                         10
+ Number of occupied orbitals:                                                 10
+ Number of molecular orbitals:                                                22
+
+ Number of orbital functions:                                                 39
+ Number of independent orbital functions:                                     39
+
+
+ SCF WAVEFUNCTION OPTIMIZATION
+
+  Step     Update method      Time    Convergence         Total energy    Change
+  ------------------------------------------------------------------------------
+     1 NoMix/Diag. 0.20E+00    1.2     1.08059298      -139.6787867873 -1.40E+02
+     2 Broy./Diag. 0.20E+00    2.3     0.06031490      -137.5191661436  2.16E+00
+
+ *** WARNING in kpoint_methods.F:1612 :: RELAX_MULTIPLICITY: degenerate ***
+ *** orbitals, no common level of both spins gives the right number of  ***
+ *** electrons. The multiplicity is kept in this SCF step.              ***
+
+     3 Broy./Diag. 0.20E+00    2.3     0.31582593      -138.9764696401 -1.46E+00
+     4 Broy./Diag. 0.20E+00    2.4     0.32219814      -139.8834224081 -9.07E-01
+
+ *** WARNING in kpoint_methods.F:1612 :: RELAX_MULTIPLICITY: degenerate ***
+ *** orbitals, no common level of both spins gives the right number of  ***
+ *** electrons. The multiplicity is kept in this SCF step.              ***
+
+     5 Broy./Diag. 0.20E+00    2.4     0.35718571      -139.8494784667  3.39E-02
+
+ *** WARNING in kpoint_methods.F:1612 :: RELAX_MULTIPLICITY: degenerate ***
+ *** orbitals, no common level of both spins gives the right number of  ***
+ *** electrons. The multiplicity is kept in this SCF step.              ***
+
+     6 Broy./Diag. 0.20E+00    2.3     0.06377698      -139.9384064201 -8.89E-02
+     7 Broy./Diag. 0.20E+00    2.3     0.43462054      -139.7989839961  1.39E-01
+     8 Broy./Diag. 0.20E+00    2.3     0.05020120      -139.8202017272 -2.12E-02
+     9 Broy./Diag. 0.20E+00    2.3     0.02374978      -139.7669914764  5.32E-02
+    10 Broy./Diag. 0.20E+00    2.4     0.02890647      -139.7471435909  1.98E-02
+    11 Broy./Diag. 0.20E+00    2.5     0.02839271      -139.6633778380  8.38E-02
+
+ *** WARNING in kpoint_methods.F:1612 :: RELAX_MULTIPLICITY: degenerate ***
+ *** orbitals, no common level of both spins gives the right number of  ***
+ *** electrons. The multiplicity is kept in this SCF step.              ***
+
+    12 Broy./Diag. 0.20E+00    2.5     0.55296459      -139.9618892440 -2.99E-01
+
+ *** WARNING in kpoint_methods.F:1612 :: RELAX_MULTIPLICITY: degenerate ***
+ *** orbitals, no common level of both spins gives the right number of  ***
+ *** electrons. The multiplicity is kept in this SCF step.              ***
+
+    13 Broy./Diag. 0.20E+00    2.4     0.31650173      -139.3815606214  5.80E-01
+    14 Broy./Diag. 0.20E+00    2.3     0.44364965      -139.5137330835 -1.32E-01
+    15 Broy./Diag. 0.20E+00    2.3     0.00688786      -139.5731224892 -5.94E-02
+
+ *** WARNING in kpoint_methods.F:1612 :: RELAX_MULTIPLICITY: degenerate ***
+ *** orbitals, no common level of both spins gives the right number of  ***
+ *** electrons. The multiplicity is kept in this SCF step.              ***
+
+    16 Broy./Diag. 0.20E+00    4.2     0.49472760      -139.6454386529 -7.23E-02
+
+ *** WARNING in kpoint_methods.F:1612 :: RELAX_MULTIPLICITY: degenerate ***
+ *** orbitals, no common level of both spins gives the right number of  ***
+ *** electrons. The multiplicity is kept in this SCF step.              ***
+
+    17 Broy./Diag. 0.20E+00    2.2     0.02412970      -139.5494357991  9.60E-02
+
+ *** WARNING in kpoint_methods.F:1612 :: RELAX_MULTIPLICITY: degenerate ***
+ *** orbitals, no common level of both spins gives the right number of  ***
+ *** electrons. The multiplicity is kept in this SCF step.              ***
+
+    18 Broy./Diag. 0.20E+00    2.2     0.09685958      -139.5298331282  1.96E-02
+    19 Broy./Diag. 0.20E+00    2.2     0.40767707      -139.5119998520  1.78E-02
+
+ *** WARNING in kpoint_methods.F:1612 :: RELAX_MULTIPLICITY: degenerate ***
+ *** orbitals, no common level of both spins gives the right number of  ***
+ *** electrons. The multiplicity is kept in this SCF step.              ***
+
+    20 Broy./Diag. 0.20E+00    2.2     0.45647418      -139.6109551594 -9.90E-02
+
+ *** WARNING in kpoint_methods.F:1612 :: RELAX_MULTIPLICITY: degenerate ***
+ *** orbitals, no common level of both spins gives the right number of  ***
+ *** electrons. The multiplicity is kept in this SCF step.              ***
+
+    21 Broy./Diag. 0.20E+00    2.2     0.07759335      -139.5272663695  8.37E-02
+    22 Broy./Diag. 0.20E+00    2.2     0.46717332      -139.5232860682  3.98E-03
+
+ *** WARNING in kpoint_methods.F:1612 :: RELAX_MULTIPLICITY: degenerate ***
+ *** orbitals, no common level of both spins gives the right number of  ***
+ *** electrons. The multiplicity is kept in this SCF step.              ***
+
+    23 Broy./Diag. 0.20E+00    2.2     0.46557166      -139.6132562422 -9.00E-02
+    24 Broy./Diag. 0.20E+00    2.2     0.43802253      -139.5127525995  1.01E-01
+    25 Broy./Diag. 0.20E+00    2.3     0.00073688      -139.6104329213 -9.77E-02
+
+ *** WARNING in kpoint_methods.F:1612 :: RELAX_MULTIPLICITY: degenerate ***
+ *** orbitals, no common level of both spins gives the right number of  ***
+ *** electrons. The multiplicity is kept in this SCF step.              ***
+
+    26 Broy./Diag. 0.20E+00    3.7     0.51993227      -139.6110233168 -5.90E-04
+
+ *** WARNING in kpoint_methods.F:1612 :: RELAX_MULTIPLICITY: degenerate ***
+ *** orbitals, no common level of both spins gives the right number of  ***
+ *** electrons. The multiplicity is kept in this SCF step.              ***
+
+    27 Broy./Diag. 0.20E+00    2.2     0.01613518      -139.4856172101  1.25E-01
+
+ *** WARNING in kpoint_methods.F:1612 :: RELAX_MULTIPLICITY: degenerate ***
+ *** orbitals, no common level of both spins gives the right number of  ***
+ *** electrons. The multiplicity is kept in this SCF step.              ***
+
+    28 Broy./Diag. 0.20E+00    2.4     0.00262645      -139.4857276226 -1.10E-04
+
+ *** WARNING in kpoint_methods.F:1612 :: RELAX_MULTIPLICITY: degenerate ***
+ *** orbitals, no common level of both spins gives the right number of  ***
+ *** electrons. The multiplicity is kept in this SCF step.              ***
+
+    29 Broy./Diag. 0.20E+00    2.4     0.01514139      -139.4833821627  2.35E-03
+
+ *** WARNING in kpoint_methods.F:1612 :: RELAX_MULTIPLICITY: degenerate ***
+ *** orbitals, no common level of both spins gives the right number of  ***
+ *** electrons. The multiplicity is kept in this SCF step.              ***
+
+    30 Broy./Diag. 0.20E+00    2.3     0.02947183      -139.4855858202 -2.20E-03
+    31 Broy./Diag. 0.20E+00    2.4     0.69974001      -139.3991877937  8.64E-02
+
+ *** WARNING in kpoint_methods.F:1612 :: RELAX_MULTIPLICITY: degenerate ***
+ *** orbitals, no common level of both spins gives the right number of  ***
+ *** electrons. The multiplicity is kept in this SCF step.              ***
+
+    32 Broy./Diag. 0.20E+00    2.5     0.41542460      -139.7697973861 -3.71E-01
+    33 Broy./Diag. 0.20E+00    2.4     0.42402540      -139.5086173330  2.61E-01
+    34 Broy./Diag. 0.20E+00    2.3     0.11556271      -139.6015250330 -9.29E-02
+    35 Broy./Diag. 0.20E+00    2.4     0.05430967      -139.6146762343 -1.32E-02
+    36 Broy./Diag. 0.20E+00    2.4     0.05238895      -139.5703104704  4.44E-02
+    37 Broy./Diag. 0.20E+00    2.3     0.05163533      -139.5891512858 -1.88E-02
+
+ *** WARNING in kpoint_methods.F:1612 :: RELAX_MULTIPLICITY: degenerate ***
+ *** orbitals, no common level of both spins gives the right number of  ***
+ *** electrons. The multiplicity is kept in this SCF step.              ***
+
+    38 Broy./Diag. 0.20E+00    2.4     0.59079392      -139.6402955191 -5.11E-02
+
+ *** WARNING in kpoint_methods.F:1612 :: RELAX_MULTIPLICITY: degenerate ***
+ *** orbitals, no common level of both spins gives the right number of  ***
+ *** electrons. The multiplicity is kept in this SCF step.              ***
+
+    39 Broy./Diag. 0.20E+00    2.4     0.03044122      -139.4487923269  1.92E-01
+
+ *** WARNING in kpoint_methods.F:1612 :: RELAX_MULTIPLICITY: degenerate ***
+ *** orbitals, no common level of both spins gives the right number of  ***
+ *** electrons. The multiplicity is kept in this SCF step.              ***
+
+    40 Broy./Diag. 0.20E+00    2.2     0.00412363      -139.5087275212 -5.99E-02
+
+ *** WARNING in kpoint_methods.F:1612 :: RELAX_MULTIPLICITY: degenerate ***
+ *** orbitals, no common level of both spins gives the right number of  ***
+ *** electrons. The multiplicity is kept in this SCF step.              ***
+
+    41 Broy./Diag. 0.20E+00    2.2     0.11561325      -139.4913142942  1.74E-02
+
+ *** WARNING in kpoint_methods.F:1612 :: RELAX_MULTIPLICITY: degenerate ***
+ *** orbitals, no common level of both spins gives the right number of  ***
+ *** electrons. The multiplicity is kept in this SCF step.              ***
+
+    42 Broy./Diag. 0.20E+00    2.2     0.08335136      -139.5005455636 -9.23E-03
+
+ *** WARNING in kpoint_methods.F:1612 :: RELAX_MULTIPLICITY: degenerate ***
+ *** orbitals, no common level of both spins gives the right number of  ***
+ *** electrons. The multiplicity is kept in this SCF step.              ***
+
+    43 Broy./Diag. 0.20E+00    2.2     0.20285999      -139.4053400256  9.52E-02
+
+ *** WARNING in kpoint_methods.F:1612 :: RELAX_MULTIPLICITY: degenerate ***
+ *** orbitals, no common level of both spins gives the right number of  ***
+ *** electrons. The multiplicity is kept in this SCF step.              ***
+
+    44 Broy./Diag. 0.20E+00    2.2     0.04901768      -139.5683563700 -1.63E-01
+    45 Broy./Diag. 0.20E+00    2.2     0.27497118      -139.5123777840  5.60E-02
+    46 Broy./Diag. 0.20E+00    2.2     0.07407416      -139.5846280746 -7.23E-02
+    47 Broy./Diag. 0.20E+00    2.2     0.12117032      -139.6292548023 -4.46E-02
+    48 Broy./Diag. 0.20E+00    2.3     0.15010050      -139.5252588284  1.04E-01
+    49 Broy./Diag. 0.20E+00    2.2     0.03459882      -139.5874773467 -6.22E-02
+
+ *** WARNING in kpoint_methods.F:1612 :: RELAX_MULTIPLICITY: degenerate ***
+ *** orbitals, no common level of both spins gives the right number of  ***
+ *** electrons. The multiplicity is kept in this SCF step.              ***
+
+    50 Broy./Diag. 0.20E+00    2.2     0.24445611      -139.6741079626 -8.66E-02
+    51 Broy./Diag. 0.20E+00    2.2     0.43135683      -139.4810035072  1.93E-01
+    52 Broy./Diag. 0.20E+00    2.2     0.03020194      -139.5912110331 -1.10E-01
+
+ *** WARNING in kpoint_methods.F:1612 :: RELAX_MULTIPLICITY: degenerate ***
+ *** orbitals, no common level of both spins gives the right number of  ***
+ *** electrons. The multiplicity is kept in this SCF step.              ***
+
+    53 Broy./Diag. 0.20E+00    2.3     0.46005962      -139.6057507893 -1.45E-02
+
+ *** WARNING in kpoint_methods.F:1612 :: RELAX_MULTIPLICITY: degenerate ***
+ *** orbitals, no common level of both spins gives the right number of  ***
+ *** electrons. The multiplicity is kept in this SCF step.              ***
+
+    54 Broy./Diag. 0.20E+00    2.3     0.01548569      -139.4890864365  1.17E-01
+
+ *** WARNING in kpoint_methods.F:1612 :: RELAX_MULTIPLICITY: degenerate ***
+ *** orbitals, no common level of both spins gives the right number of  ***
+ *** electrons. The multiplicity is kept in this SCF step.              ***
+
+    55 Broy./Diag. 0.20E+00    2.4     0.01212127      -139.4954421131 -6.36E-03
+
+ *** WARNING in kpoint_methods.F:1612 :: RELAX_MULTIPLICITY: degenerate ***
+ *** orbitals, no common level of both spins gives the right number of  ***
+ *** electrons. The multiplicity is kept in this SCF step.              ***
+
+    56 Broy./Diag. 0.20E+00    2.3     0.00772750      -139.4890957283  6.35E-03
+    57 Broy./Diag. 0.20E+00    2.3     0.46864100      -139.4851105739  3.99E-03
+
+ *** WARNING in kpoint_methods.F:1612 :: RELAX_MULTIPLICITY: degenerate ***
+ *** orbitals, no common level of both spins gives the right number of  ***
+ *** electrons. The multiplicity is kept in this SCF step.              ***
+
+    58 Broy./Diag. 0.20E+00    2.3     0.47785714      -139.6022959096 -1.17E-01
+
+ *** WARNING in kpoint_methods.F:1612 :: RELAX_MULTIPLICITY: degenerate ***
+ *** orbitals, no common level of both spins gives the right number of  ***
+ *** electrons. The multiplicity is kept in this SCF step.              ***
+
+    59 Broy./Diag. 0.20E+00    2.2     0.00878506      -139.5028644380  9.94E-02
+    60 Broy./Diag. 0.20E+00    2.3     0.48178423      -139.5071831973 -4.32E-03
+
+ *** WARNING in kpoint_methods.F:1612 :: RELAX_MULTIPLICITY: degenerate ***
+ *** orbitals, no common level of both spins gives the right number of  ***
+ *** electrons. The multiplicity is kept in this SCF step.              ***
+
+    61 Broy./Diag. 0.20E+00    2.4     0.47536149      -139.6089931198 -1.02E-01
+
+ *** WARNING in kpoint_methods.F:1612 :: RELAX_MULTIPLICITY: degenerate ***
+ *** orbitals, no common level of both spins gives the right number of  ***
+ *** electrons. The multiplicity is kept in this SCF step.              ***
+
+    62 Broy./Diag. 0.20E+00    2.5     0.00136356      -139.5069498429  1.02E-01
+
+ *** WARNING in kpoint_methods.F:1612 :: RELAX_MULTIPLICITY: degenerate ***
+ *** orbitals, no common level of both spins gives the right number of  ***
+ *** electrons. The multiplicity is kept in this SCF step.              ***
+
+    63 Broy./Diag. 0.20E+00    2.4     0.00920024      -139.5117697289 -4.82E-03
+
+ *** WARNING in kpoint_methods.F:1612 :: RELAX_MULTIPLICITY: degenerate ***
+ *** orbitals, no common level of both spins gives the right number of  ***
+ *** electrons. The multiplicity is kept in this SCF step.              ***
+
+    64 Broy./Diag. 0.20E+00    2.3     0.01054222      -139.5168546307 -5.08E-03
+    65 Broy./Diag. 0.20E+00    2.3     0.45909534      -139.5128557478  4.00E-03
+
+ *** WARNING in kpoint_methods.F:1612 :: RELAX_MULTIPLICITY: degenerate ***
+ *** orbitals, no common level of both spins gives the right number of  ***
+ *** electrons. The multiplicity is kept in this SCF step.              ***
+
+    66 Broy./Diag. 0.20E+00    2.2     0.46396311      -139.6039049942 -9.10E-02
+
+ *** WARNING in kpoint_methods.F:1612 :: RELAX_MULTIPLICITY: degenerate ***
+ *** orbitals, no common level of both spins gives the right number of  ***
+ *** electrons. The multiplicity is kept in this SCF step.              ***
+
+    67 Broy./Diag. 0.20E+00    2.2     0.00327920      -139.5199091692  8.40E-02
+
+ *** WARNING in kpoint_methods.F:1612 :: RELAX_MULTIPLICITY: degenerate ***
+ *** orbitals, no common level of both spins gives the right number of  ***
+ *** electrons. The multiplicity is kept in this SCF step.              ***
+
+    68 Broy./Diag. 0.20E+00    2.2     0.00166268      -139.5187635764  1.15E-03
+
+ *** WARNING in kpoint_methods.F:1612 :: RELAX_MULTIPLICITY: degenerate ***
+ *** orbitals, no common level of both spins gives the right number of  ***
+ *** electrons. The multiplicity is kept in this SCF step.              ***
+
+    69 Broy./Diag. 0.20E+00    2.2     0.00544830      -139.5158566173  2.91E-03
+
+ *** WARNING in kpoint_methods.F:1612 :: RELAX_MULTIPLICITY: degenerate ***
+ *** orbitals, no common level of both spins gives the right number of  ***
+ *** electrons. The multiplicity is kept in this SCF step.              ***
+
+    70 Broy./Diag. 0.20E+00    2.2     0.01612491      -139.5159889118 -1.32E-04
+
+ *** WARNING in kpoint_methods.F:1612 :: RELAX_MULTIPLICITY: degenerate ***
+ *** orbitals, no common level of both spins gives the right number of  ***
+ *** electrons. The multiplicity is kept in this SCF step.              ***
+
+    71 Broy./Diag. 0.20E+00    2.2     0.21226783      -139.3358752403  1.80E-01
+    72 Broy./Diag. 0.20E+00    2.2     0.25866953      -139.3370395523 -1.16E-03
+
+ *** WARNING in kpoint_methods.F:1612 :: RELAX_MULTIPLICITY: degenerate ***
+ *** orbitals, no common level of both spins gives the right number of  ***
+ *** electrons. The multiplicity is kept in this SCF step.              ***
+
+    73 Broy./Diag. 0.20E+00    2.2     0.31318777      -139.4533093068 -1.16E-01
+
+ *** WARNING in kpoint_methods.F:1612 :: RELAX_MULTIPLICITY: degenerate ***
+ *** orbitals, no common level of both spins gives the right number of  ***
+ *** electrons. The multiplicity is kept in this SCF step.              ***
+
+    74 Broy./Diag. 0.20E+00    2.2     0.03103609      -139.4794526912 -2.61E-02
+
+ *** WARNING in kpoint_methods.F:1612 :: RELAX_MULTIPLICITY: degenerate ***
+ *** orbitals, no common level of both spins gives the right number of  ***
+ *** electrons. The multiplicity is kept in this SCF step.              ***
+
+    75 Broy./Diag. 0.20E+00    2.2     0.01147253      -139.5189769115 -3.95E-02
+    76 Broy./Diag. 0.20E+00    2.3     0.30925837      -139.5262950921 -7.32E-03
+
+ *** WARNING in kpoint_methods.F:1612 :: RELAX_MULTIPLICITY: degenerate ***
+ *** orbitals, no common level of both spins gives the right number of  ***
+ *** electrons. The multiplicity is kept in this SCF step.              ***
+
+    77 Broy./Diag. 0.20E+00    2.3     0.31969153      -139.6122240689 -8.59E-02
+
+ *** WARNING in kpoint_methods.F:1612 :: RELAX_MULTIPLICITY: degenerate ***
+ *** orbitals, no common level of both spins gives the right number of  ***
+ *** electrons. The multiplicity is kept in this SCF step.              ***
+
+    78 Broy./Diag. 0.20E+00    2.3     0.00903733      -139.5335573635  7.87E-02
+
+ *** WARNING in kpoint_methods.F:1612 :: RELAX_MULTIPLICITY: degenerate ***
+ *** orbitals, no common level of both spins gives the right number of  ***
+ *** electrons. The multiplicity is kept in this SCF step.              ***
+
+    79 Broy./Diag. 0.20E+00    2.4     0.01055697      -139.5359469990 -2.39E-03
+
+ *** WARNING in kpoint_methods.F:1612 :: RELAX_MULTIPLICITY: degenerate ***
+ *** orbitals, no common level of both spins gives the right number of  ***
+ *** electrons. The multiplicity is kept in this SCF step.              ***
+
+    80 Broy./Diag. 0.20E+00    2.3     0.00579024      -139.5354949826  4.52E-04
+
+ *** WARNING in kpoint_methods.F:1612 :: RELAX_MULTIPLICITY: degenerate ***
+ *** orbitals, no common level of both spins gives the right number of  ***
+ *** electrons. The multiplicity is kept in this SCF step.              ***
+
+    81 Broy./Diag. 0.20E+00    2.3     0.00541865      -139.5345428264  9.52E-04
+    82 Broy./Diag. 0.20E+00    2.3     0.26035404      -139.5318512333  2.69E-03
+    83 Broy./Diag. 0.20E+00    2.4     0.05792443      -139.5946614672 -6.28E-02
+
+ *** WARNING in kpoint_methods.F:1612 :: RELAX_MULTIPLICITY: degenerate ***
+ *** orbitals, no common level of both spins gives the right number of  ***
+ *** electrons. The multiplicity is kept in this SCF step.              ***
+
+    84 Broy./Diag. 0.20E+00    2.3     0.28678073      -139.6078393859 -1.32E-02
+
+ *** WARNING in kpoint_methods.F:1612 :: RELAX_MULTIPLICITY: degenerate ***
+ *** orbitals, no common level of both spins gives the right number of  ***
+ *** electrons. The multiplicity is kept in this SCF step.              ***
+
+    85 Broy./Diag. 0.20E+00    2.3     0.01570784      -139.5352460010  7.26E-02
+
+ *** WARNING in kpoint_methods.F:1612 :: RELAX_MULTIPLICITY: degenerate ***
+ *** orbitals, no common level of both spins gives the right number of  ***
+ *** electrons. The multiplicity is kept in this SCF step.              ***
+
+    86 Broy./Diag. 0.20E+00    2.3     0.00587050      -139.5416787822 -6.43E-03
+
+ *** WARNING in kpoint_methods.F:1612 :: RELAX_MULTIPLICITY: degenerate ***
+ *** orbitals, no common level of both spins gives the right number of  ***
+ *** electrons. The multiplicity is kept in this SCF step.              ***
+
+    87 Broy./Diag. 0.20E+00    2.3     0.00354726      -139.5431756859 -1.50E-03
+
+ *** WARNING in kpoint_methods.F:1612 :: RELAX_MULTIPLICITY: degenerate ***
+ *** orbitals, no common level of both spins gives the right number of  ***
+ *** electrons. The multiplicity is kept in this SCF step.              ***
+
+    88 Broy./Diag. 0.20E+00    2.2     0.01857441      -139.5458974375 -2.72E-03
+
+ *** WARNING in kpoint_methods.F:1612 :: RELAX_MULTIPLICITY: degenerate ***
+ *** orbitals, no common level of both spins gives the right number of  ***
+ *** electrons. The multiplicity is kept in this SCF step.              ***
+
+    89 Broy./Diag. 0.20E+00    2.3     0.08444542      -139.5337355545  1.22E-02
+
+ *** WARNING in kpoint_methods.F:1612 :: RELAX_MULTIPLICITY: degenerate ***
+ *** orbitals, no common level of both spins gives the right number of  ***
+ *** electrons. The multiplicity is kept in this SCF step.              ***
+
+    90 Broy./Diag. 0.20E+00    2.2     0.00643305      -139.5590188135 -2.53E-02
+
+ *** WARNING in kpoint_methods.F:1612 :: RELAX_MULTIPLICITY: degenerate ***
+ *** orbitals, no common level of both spins gives the right number of  ***
+ *** electrons. The multiplicity is kept in this SCF step.              ***
+
+    91 Broy./Diag. 0.20E+00    2.3     0.02085068      -139.5529071168  6.11E-03
+
+ *** WARNING in kpoint_methods.F:1612 :: RELAX_MULTIPLICITY: degenerate ***
+ *** orbitals, no common level of both spins gives the right number of  ***
+ *** electrons. The multiplicity is kept in this SCF step.              ***
+
+    92 Broy./Diag. 0.20E+00    2.2     0.01927526      -139.5520048897  9.02E-04
+    93 Broy./Diag. 0.20E+00    2.2     0.32844921      -139.5553539486 -3.35E-03
+    94 Broy./Diag. 0.20E+00    2.2     0.00071193      -139.5865644988 -3.12E-02
+
+ *** WARNING in kpoint_methods.F:1612 :: RELAX_MULTIPLICITY: degenerate ***
+ *** orbitals, no common level of both spins gives the right number of  ***
+ *** electrons. The multiplicity is kept in this SCF step.              ***
+
+    95 Broy./Diag. 0.20E+00    2.2     0.35726528      -139.5880923433 -1.53E-03
+
+ *** WARNING in kpoint_methods.F:1612 :: RELAX_MULTIPLICITY: degenerate ***
+ *** orbitals, no common level of both spins gives the right number of  ***
+ *** electrons. The multiplicity is kept in this SCF step.              ***
+
+    96 Broy./Diag. 0.20E+00    2.2     0.00649914      -139.5525407799  3.56E-02
+    97 Broy./Diag. 0.20E+00    2.2     0.33479530      -139.5562366303 -3.70E-03
+
+ *** WARNING in kpoint_methods.F:1612 :: RELAX_MULTIPLICITY: degenerate ***
+ *** orbitals, no common level of both spins gives the right number of  ***
+ *** electrons. The multiplicity is kept in this SCF step.              ***
+
+    98 Broy./Diag. 0.20E+00    2.2     0.34827215      -139.5800464332 -2.38E-02
+
+ *** WARNING in kpoint_methods.F:1612 :: RELAX_MULTIPLICITY: degenerate ***
+ *** orbitals, no common level of both spins gives the right number of  ***
+ *** electrons. The multiplicity is kept in this SCF step.              ***
+
+    99 Broy./Diag. 0.20E+00    2.3     0.00665753      -139.5645545343  1.55E-02
+   100 Broy./Diag. 0.20E+00    2.3     0.30638160      -139.5612569870  3.30E-03
+   101 Broy./Diag. 0.20E+00    2.3     0.00341311      -139.5703792660 -9.12E-03
+   102 Broy./Diag. 0.20E+00    2.3     0.00242201      -139.5754523594 -5.07E-03
+   103 Broy./Diag. 0.20E+00    2.3     0.00235149      -139.5735385308  1.91E-03
+
+ *** WARNING in kpoint_methods.F:1612 :: RELAX_MULTIPLICITY: degenerate ***
+ *** orbitals, no common level of both spins gives the right number of  ***
+ *** electrons. The multiplicity is kept in this SCF step.              ***
+
+   104 Broy./Diag. 0.20E+00    2.3     0.32232676      -139.5742630413 -7.25E-04
+
+ *** WARNING in kpoint_methods.F:1612 :: RELAX_MULTIPLICITY: degenerate ***
+ *** orbitals, no common level of both spins gives the right number of  ***
+ *** electrons. The multiplicity is kept in this SCF step.              ***
+
+   105 Broy./Diag. 0.20E+00    4.3     0.00724566      -139.5583309616  1.59E-02
+
+ *** WARNING in kpoint_methods.F:1612 :: RELAX_MULTIPLICITY: degenerate ***
+ *** orbitals, no common level of both spins gives the right number of  ***
+ *** electrons. The multiplicity is kept in this SCF step.              ***
+
+   106 Broy./Diag. 0.20E+00    2.5     0.00678339      -139.5590508838 -7.20E-04
+   107 Broy./Diag. 0.20E+00    2.4     0.32797102      -139.5588273049  2.24E-04
+
+ *** WARNING in kpoint_methods.F:1612 :: RELAX_MULTIPLICITY: degenerate ***
+ *** orbitals, no common level of both spins gives the right number of  ***
+ *** electrons. The multiplicity is kept in this SCF step.              ***
+
+   108 Broy./Diag. 0.20E+00    2.3     0.32906357      -139.5707456239 -1.19E-02
+
+ *** WARNING in kpoint_methods.F:1612 :: RELAX_MULTIPLICITY: degenerate ***
+ *** orbitals, no common level of both spins gives the right number of  ***
+ *** electrons. The multiplicity is kept in this SCF step.              ***
+
+   109 Broy./Diag. 0.20E+00    2.4     0.00794746      -139.5587430294  1.20E-02
+
+ *** WARNING in kpoint_methods.F:1612 :: RELAX_MULTIPLICITY: degenerate ***
+ *** orbitals, no common level of both spins gives the right number of  ***
+ *** electrons. The multiplicity is kept in this SCF step.              ***
+
+   110 Broy./Diag. 0.20E+00    2.4     0.00517585      -139.5583761941  3.67E-04
+   111 Broy./Diag. 0.20E+00    2.4     0.35429656      -139.5587589106 -3.83E-04
+   112 Broy./Diag. 0.20E+00    2.4     0.00070215      -139.5703692930 -1.16E-02
+
+ *** WARNING in kpoint_methods.F:1612 :: RELAX_MULTIPLICITY: degenerate ***
+ *** orbitals, no common level of both spins gives the right number of  ***
+ *** electrons. The multiplicity is kept in this SCF step.              ***
+
+   113 Broy./Diag. 0.20E+00    2.4     0.35153673      -139.5681105925  2.26E-03
+
+ *** WARNING in kpoint_methods.F:1612 :: RELAX_MULTIPLICITY: degenerate ***
+ *** orbitals, no common level of both spins gives the right number of  ***
+ *** electrons. The multiplicity is kept in this SCF step.              ***
+
+   114 Broy./Diag. 0.20E+00    2.3     0.00224975      -139.5592807137  8.83E-03
+   115 Broy./Diag. 0.20E+00    3.3     0.35119932      -139.5584312222  8.49E-04
+   116 Broy./Diag. 0.20E+00    2.3     0.02100508      -139.5718869448 -1.35E-02
+   117 Broy./Diag. 0.20E+00    2.3     0.00085578      -139.5673079069  4.58E-03
+   118 Broy./Diag. 0.20E+00    2.4     0.00186267      -139.5689794932 -1.67E-03
+   119 Broy./Diag. 0.20E+00    2.4     0.00546369      -139.5682123967  7.67E-04
+   120 Broy./Diag. 0.20E+00    2.4     0.08085936      -139.5694370768 -1.22E-03
+
+ *** WARNING in kpoint_methods.F:1612 :: RELAX_MULTIPLICITY: degenerate ***
+ *** orbitals, no common level of both spins gives the right number of  ***
+ *** electrons. The multiplicity is kept in this SCF step.              ***
+
+   121 Broy./Diag. 0.20E+00    3.0     0.45936528      -139.6041492153 -3.47E-02
+   122 Broy./Diag. 0.20E+00    2.3     0.44122121      -139.5906360679  1.35E-02
+   123 Broy./Diag. 0.20E+00    2.3     0.04096408      -139.5893937059  1.24E-03
+
+ *** WARNING in kpoint_methods.F:1612 :: RELAX_MULTIPLICITY: degenerate ***
+ *** orbitals, no common level of both spins gives the right number of  ***
+ *** electrons. The multiplicity is kept in this SCF step.              ***
+
+   124 Broy./Diag. 0.20E+00    2.3     0.37795848      -139.5938081444 -4.41E-03
+   125 Broy./Diag. 0.20E+00    2.3     0.42035525      -139.5582501745  3.56E-02
+   126 Broy./Diag. 0.20E+00    2.3     0.00595831      -139.5626981589 -4.45E-03
+   127 Broy./Diag. 0.20E+00    2.3     0.01919126      -139.5636389892 -9.41E-04
+   128 Broy./Diag. 0.20E+00    2.3     0.01914391      -139.5542811153  9.36E-03
+   129 Broy./Diag. 0.20E+00    2.3     0.04221311      -139.5666521594 -1.24E-02
+   130 Broy./Diag. 0.20E+00    2.3     0.05161552      -139.5737021865 -7.05E-03
+   131 Broy./Diag. 0.20E+00    2.3     0.01141495      -139.5515065757  2.22E-02
+   132 Broy./Diag. 0.20E+00    2.3     0.09842909      -139.4928216524  5.87E-02
+
+ *** WARNING in kpoint_methods.F:1612 :: RELAX_MULTIPLICITY: degenerate ***
+ *** orbitals, no common level of both spins gives the right number of  ***
+ *** electrons. The multiplicity is kept in this SCF step.              ***
+
+   133 Broy./Diag. 0.20E+00    2.4     0.32582821      -139.5681670565 -7.53E-02
+
+ *** WARNING in kpoint_methods.F:1612 :: RELAX_MULTIPLICITY: degenerate ***
+ *** orbitals, no common level of both spins gives the right number of  ***
+ *** electrons. The multiplicity is kept in this SCF step.              ***
+
+   134 Broy./Diag. 0.20E+00    2.4     0.06016894      -139.5326356825  3.55E-02
+   135 Broy./Diag. 0.20E+00    2.4     0.47919979      -139.4751922633  5.74E-02
+   136 Broy./Diag. 0.20E+00    2.3     0.02142057      -139.5071144783 -3.19E-02
+   137 Broy./Diag. 0.20E+00    2.3     0.02306829      -139.4855164915  2.16E-02
+
+ *** WARNING in kpoint_methods.F:1612 :: RELAX_MULTIPLICITY: degenerate ***
+ *** orbitals, no common level of both spins gives the right number of  ***
+ *** electrons. The multiplicity is kept in this SCF step.              ***
+
+   138 Broy./Diag. 0.20E+00    2.3     0.37564445      -139.4847952169  7.21E-04
+   139 Broy./Diag. 0.20E+00    2.3     0.36920548      -139.4378903512  4.69E-02
+   140 Broy./Diag. 0.20E+00    2.4     0.02302558      -139.5374332146 -9.95E-02
+   141 Broy./Diag. 0.20E+00    2.3     0.01279639      -139.5443305053 -6.90E-03
+   142 Broy./Diag. 0.20E+00    2.3     0.02675373      -139.5557486778 -1.14E-02
+   143 Broy./Diag. 0.20E+00    2.3     0.00251612      -139.5630390815 -7.29E-03
+   144 Broy./Diag. 0.20E+00    2.3     0.02735461      -139.5498831168  1.32E-02
+   145 Broy./Diag. 0.20E+00    2.3     0.02988174      -139.5731837055 -2.33E-02
+   146 Broy./Diag. 0.20E+00    2.3     0.07693346      -139.5461637856  2.70E-02
+   147 Broy./Diag. 0.20E+00    2.3     0.04573112      -139.5790945392 -3.29E-02
+   148 Broy./Diag. 0.20E+00    2.3     0.04606272      -139.6269288320 -4.78E-02
+
+ *** WARNING in kpoint_methods.F:1612 :: RELAX_MULTIPLICITY: degenerate ***
+ *** orbitals, no common level of both spins gives the right number of  ***
+ *** electrons. The multiplicity is kept in this SCF step.              ***
+
+   149 Broy./Diag. 0.20E+00    2.3     0.45550795      -139.6000206969  2.69E-02
+   150 Broy./Diag. 0.20E+00    2.2     0.44955305      -139.5769574684  2.31E-02
+   151 Broy./Diag. 0.20E+00    2.3     0.00982019      -139.5639864819  1.30E-02
+   152 Broy./Diag. 0.20E+00    2.3     0.02696583      -139.5858752647 -2.19E-02
+   153 Broy./Diag. 0.20E+00    2.3     0.02678686      -139.6184516474 -3.26E-02
+   154 Broy./Diag. 0.20E+00    2.3     0.04847066      -139.6511145313 -3.27E-02
+   155 Broy./Diag. 0.20E+00    2.3     0.19181925      -139.6979417526 -4.68E-02
+   156 Broy./Diag. 0.20E+00    2.3     0.13399805      -139.4186044230  2.79E-01
+
+ *** WARNING in kpoint_methods.F:1612 :: RELAX_MULTIPLICITY: degenerate ***
+ *** orbitals, no common level of both spins gives the right number of  ***
+ *** electrons. The multiplicity is kept in this SCF step.              ***
+
+   157 Broy./Diag. 0.20E+00    2.3     0.40710027      -139.5108874430 -9.23E-02
+   158 Broy./Diag. 0.20E+00    2.2     0.40391198      -139.4526737253  5.82E-02
+   159 Broy./Diag. 0.20E+00    2.2     0.00510534      -139.5996782911 -1.47E-01
+
+ *** WARNING in kpoint_methods.F:1612 :: RELAX_MULTIPLICITY: degenerate ***
+ *** orbitals, no common level of both spins gives the right number of  ***
+ *** electrons. The multiplicity is kept in this SCF step.              ***
+
+   160 Broy./Diag. 0.20E+00    2.2     0.47861365      -139.6088315978 -9.15E-03
+
+ *** WARNING in kpoint_methods.F:1612 :: RELAX_MULTIPLICITY: degenerate ***
+ *** orbitals, no common level of both spins gives the right number of  ***
+ *** electrons. The multiplicity is kept in this SCF step.              ***
+
+   161 Broy./Diag. 0.20E+00    2.2     0.00594778      -139.5473117032  6.15E-02
+
+ *** WARNING in kpoint_methods.F:1612 :: RELAX_MULTIPLICITY: degenerate ***
+ *** orbitals, no common level of both spins gives the right number of  ***
+ *** electrons. The multiplicity is kept in this SCF step.              ***
+
+   162 Broy./Diag. 0.20E+00    2.3     0.03653673      -139.5431348513  4.18E-03
+   163 Broy./Diag. 0.20E+00    2.4     0.47937603      -139.5393600328  3.77E-03
+   164 Broy./Diag. 0.20E+00    2.3     0.03761766      -139.6008605578 -6.15E-02
+   165 Broy./Diag. 0.20E+00    2.3     0.05388937      -139.5775443765  2.33E-02
+   166 Broy./Diag. 0.20E+00    2.2     0.00385942      -139.5945955860 -1.71E-02
+   167 Broy./Diag. 0.20E+00    2.2     0.03039798      -139.5863753583  8.22E-03
+   168 Broy./Diag. 0.20E+00    2.3     0.04334229      -139.5475368276  3.88E-02
+
+ *** WARNING in kpoint_methods.F:1612 :: RELAX_MULTIPLICITY: degenerate ***
+ *** orbitals, no common level of both spins gives the right number of  ***
+ *** electrons. The multiplicity is kept in this SCF step.              ***
+
+   169 Broy./Diag. 0.20E+00    2.3     0.39397045      -139.5789593848 -3.14E-02
+
+ *** WARNING in kpoint_methods.F:1612 :: RELAX_MULTIPLICITY: degenerate ***
+ *** orbitals, no common level of both spins gives the right number of  ***
+ *** electrons. The multiplicity is kept in this SCF step.              ***
+
+   170 Broy./Diag. 0.20E+00    2.3     0.12718369      -139.5277492562  5.12E-02
+
+ *** WARNING in kpoint_methods.F:1612 :: RELAX_MULTIPLICITY: degenerate ***
+ *** orbitals, no common level of both spins gives the right number of  ***
+ *** electrons. The multiplicity is kept in this SCF step.              ***
+
+   171 Broy./Diag. 0.20E+00    2.3     0.03068372      -139.5293544032 -1.61E-03
+
+ *** WARNING in kpoint_methods.F:1612 :: RELAX_MULTIPLICITY: degenerate ***
+ *** orbitals, no common level of both spins gives the right number of  ***
+ *** electrons. The multiplicity is kept in this SCF step.              ***
+
+   172 Broy./Diag. 0.20E+00    2.2     0.02998317      -139.5112648150  1.81E-02
+
+ *** WARNING in kpoint_methods.F:1612 :: RELAX_MULTIPLICITY: degenerate ***
+ *** orbitals, no common level of both spins gives the right number of  ***
+ *** electrons. The multiplicity is kept in this SCF step.              ***
+
+   173 Broy./Diag. 0.20E+00    2.2     0.03855410      -139.4960022231  1.53E-02
+
+ *** WARNING in kpoint_methods.F:1612 :: RELAX_MULTIPLICITY: degenerate ***
+ *** orbitals, no common level of both spins gives the right number of  ***
+ *** electrons. The multiplicity is kept in this SCF step.              ***
+
+   174 Broy./Diag. 0.20E+00    2.2     0.24179240      -139.4614320728  3.46E-02
+
+ *** WARNING in kpoint_methods.F:1612 :: RELAX_MULTIPLICITY: degenerate ***
+ *** orbitals, no common level of both spins gives the right number of  ***
+ *** electrons. The multiplicity is kept in this SCF step.              ***
+
+   175 Broy./Diag. 0.20E+00    2.2     0.05703936      -139.7658769184 -3.04E-01
+   176 Broy./Diag. 0.20E+00    2.3     0.31550904      -139.6079008813  1.58E-01
+   177 Broy./Diag. 0.20E+00    2.3     0.05824291      -139.6245198550 -1.66E-02
+   178 Broy./Diag. 0.20E+00    2.3     0.14428674      -139.6670034189 -4.25E-02
+   179 Broy./Diag. 0.20E+00    2.3     0.06433620      -139.5572152415  1.10E-01
+   180 Broy./Diag. 0.20E+00    2.2     0.03418692      -139.6052474218 -4.80E-02
+
+ *** WARNING in kpoint_methods.F:1612 :: RELAX_MULTIPLICITY: degenerate ***
+ *** orbitals, no common level of both spins gives the right number of  ***
+ *** electrons. The multiplicity is kept in this SCF step.              ***
+
+   181 Broy./Diag. 0.20E+00    2.2     0.40289662      -139.6372816848 -3.20E-02
+
+ *** WARNING in kpoint_methods.F:1612 :: RELAX_MULTIPLICITY: degenerate ***
+ *** orbitals, no common level of both spins gives the right number of  ***
+ *** electrons. The multiplicity is kept in this SCF step.              ***
+
+   182 Broy./Diag. 0.20E+00    2.3     0.06473637      -139.5487038450  8.86E-02
+
+ *** WARNING in kpoint_methods.F:1612 :: RELAX_MULTIPLICITY: degenerate ***
+ *** orbitals, no common level of both spins gives the right number of  ***
+ *** electrons. The multiplicity is kept in this SCF step.              ***
+
+   183 Broy./Diag. 0.20E+00    2.2     0.01159089      -139.5128157828  3.59E-02
+   184 Broy./Diag. 0.20E+00    2.3     0.38993484      -139.4991641414  1.37E-02
+   185 Broy./Diag. 0.20E+00    2.3     0.02365312      -139.6174460916 -1.18E-01
+   186 Broy./Diag. 0.20E+00    2.2     0.01103826      -139.6070897726  1.04E-02
+   187 Broy./Diag. 0.20E+00    2.3     0.00466424      -139.6065814886  5.08E-04
+
+ *** WARNING in kpoint_methods.F:1612 :: RELAX_MULTIPLICITY: degenerate ***
+ *** orbitals, no common level of both spins gives the right number of  ***
+ *** electrons. The multiplicity is kept in this SCF step.              ***
+
+   188 Broy./Diag. 0.20E+00    2.2     0.39229328      -139.6143221294 -7.74E-03
+
+ *** WARNING in kpoint_methods.F:1612 :: RELAX_MULTIPLICITY: degenerate ***
+ *** orbitals, no common level of both spins gives the right number of  ***
+ *** electrons. The multiplicity is kept in this SCF step.              ***
+
+   189 Broy./Diag. 0.20E+00    2.2     0.00409712      -139.5131257791  1.01E-01
+   190 Broy./Diag. 0.20E+00    2.3     0.39638886      -139.5155373488 -2.41E-03
+
+ *** WARNING in kpoint_methods.F:1612 :: RELAX_MULTIPLICITY: degenerate ***
+ *** orbitals, no common level of both spins gives the right number of  ***
+ *** electrons. The multiplicity is kept in this SCF step.              ***
+
+   191 Broy./Diag. 0.20E+00    2.2     0.38857040      -139.6063448151 -9.08E-02
+   192 Broy./Diag. 0.20E+00    2.3     0.38858071      -139.5075811471  9.88E-02
+   193 Broy./Diag. 0.20E+00    2.3     0.00255894      -139.6027533238 -9.52E-02
+
+ *** WARNING in kpoint_methods.F:1612 :: RELAX_MULTIPLICITY: degenerate ***
+ *** orbitals, no common level of both spins gives the right number of  ***
+ *** electrons. The multiplicity is kept in this SCF step.              ***
+
+   194 Broy./Diag. 0.20E+00    2.3     0.37941695      -139.6087845458 -6.03E-03
+
+ *** WARNING in kpoint_methods.F:1612 :: RELAX_MULTIPLICITY: degenerate ***
+ *** orbitals, no common level of both spins gives the right number of  ***
+ *** electrons. The multiplicity is kept in this SCF step.              ***
+
+   195 Broy./Diag. 0.20E+00    2.3     0.01201022      -139.5220282868  8.68E-02
+
+ *** WARNING in kpoint_methods.F:1612 :: RELAX_MULTIPLICITY: degenerate ***
+ *** orbitals, no common level of both spins gives the right number of  ***
+ *** electrons. The multiplicity is kept in this SCF step.              ***
+
+   196 Broy./Diag. 0.20E+00    2.3     0.05531186      -139.5174299719  4.60E-03
+   197 Broy./Diag. 0.20E+00    2.2     0.40031267      -139.5147997988  2.63E-03
+   198 Broy./Diag. 0.20E+00    2.3     0.04160103      -139.5968179187 -8.20E-02
+   199 Broy./Diag. 0.20E+00    2.3     0.04177246      -139.6091287763 -1.23E-02
+   200 Broy./Diag. 0.20E+00    2.2     0.00312262      -139.6024951491  6.63E-03
+
+  Leaving inner SCF loop after reaching   200 steps.
+
+
+  Electronic density on regular grids:        -21.9999999999        0.0000000001
+  Core density on regular grids:               22.0000000000       -0.0000000000
+  Total charge density on r-space grids:        0.0000000000
+  Total charge density g-space grids:           0.0000000000
+
+  Overlap energy of the core charge distribution:               0.00000000000000
+  Self energy of the core charge distribution:               -242.12694789597893
+  Core Hamiltonian energy:                                     68.17198311141709
+  Hartree energy:                                              51.17064766589068
+  Exchange-correlation energy:                                -16.81817803038578
+
+  Total energy:                                              -139.60249514905695
+
+ *** WARNING in qs_scf.F:1055 :: SCF run NOT converged ***
+
+
+  Integrated spin density:                                          4.0000000000
+  Integrated absolute spin density:                                 4.0001889987
+  Relaxed multiplicity: Single determinant S**2 :                       4.756759
+
+ !-----------------------------------------------------------------------------!
+                     Mulliken Population Analysis
+
+ #  Atom  Element  Kind  Atomic population (alpha,beta) Net charge  Spin moment
+       1     Fe       1         9.495933     5.747317     0.756750     3.748616
+       2     O        2         3.504067     3.252683    -0.756750     0.251384
+ # Total charge and spin       13.000000     9.000000     0.000000     4.000000
+
+ !-----------------------------------------------------------------------------!
+
+ !-----------------------------------------------------------------------------!
+                           Hirshfeld Charges
+
+  #Atom  Element  Kind  Ref Charge     Population       Spin moment  Net charge
+      1       Fe     1      16.000   10.110   6.393            3.717     -0.503
+      2       O      2       6.000    2.890   2.607            0.283      0.503
+
+  Total Charge                                                            0.000
+ !-----------------------------------------------------------------------------!
+
+ ENERGY| Total FORCE_EVAL ( QS ) energy [hartree]           -139.602495149056949
+
+ -------------------------------------------------------------------------------
+ -                                                                             -
+ -                                DBCSR STATISTICS                             -
+ -                                                                             -
+ -------------------------------------------------------------------------------
+ COUNTER                                    TOTAL       BLAS       SMM       ACC
+ flops inhomo. stacks                           0       0.0%      0.0%      0.0%
+ flops total                         0.000000E+00       0.0%      0.0%      0.0%
+ flops max/rank                      0.000000E+00       0.0%      0.0%      0.0%
+ matmuls inhomo. stacks                         0       0.0%      0.0%      0.0%
+ matmuls total                                  0       0.0%      0.0%      0.0%
+ number of processed stacks                     0       0.0%      0.0%      0.0%
+ average stack size                                     0.0       0.0       0.0
+ marketing flops                     0.000000E+00
+ -------------------------------------------------------------------------------
+ -                                                                             -
+ -                      DBCSR MESSAGE PASSING PERFORMANCE                      -
+ -                                                                             -
+ -------------------------------------------------------------------------------
+ ROUTINE             CALLS      AVE VOLUME [Bytes]
+ MP_Bcast                1                     12.
+ MP_Allreduce           19                     21.
+ -------------------------------------------------------------------------------
+
+ -------------------------------------------------------------------------------
+ -                                                                             -
+ -                                GRID STATISTICS                              -
+ -                                                                             -
+ -------------------------------------------------------------------------------
+ LP    KERNEL             BACKEND                              COUNT     PERCENT
+ 6     collocate general  CPU                                1020276      25.46%
+ 6     integrate general  CPU                                1015200      25.33%
+ 5     collocate general  CPU                                 638376      15.93%
+ 5     integrate general  CPU                                 635200      15.85%
+ 4     collocate general  CPU                                 350142       8.74%
+ 4     integrate general  CPU                                 348400       8.69%
+ 0     collocate general  CPU                                      4       0.00%
+ 0     integrate general  CPU                                      4       0.00%
+ -------------------------------------------------------------------------------
+ -------------------------------------------------------------------------------
+ -                                                                             -
+ -                             FFT TIMING REPORT                               -
+ -                                                                             -
+ -------------------------------------------------------------------------------
+ ROUTINE                          CALLS           SELF TIME          TOTAL TIME
+                                          AVERAGE   MAXIMUM   AVERAGE   MAXIMUM
+ library                           7025     0.000     0.000     4.786     4.786
+ 3d_local                          7009     0.011     0.011     4.779     4.779
+ 3d_l_bw_i_45_45_45                2600     2.658     2.658     2.658     2.658
+ 3d_l_fw_i_45_45_45                2003     1.926     1.926     1.926     1.926
+ 3d_l_bw_i_27_27_27                 400     0.086     0.086     0.086     0.086
+ 3d_l_fw_i_27_27_27                 402     0.085     0.085     0.085     0.085
+ register_3d_local                   16     0.000     0.000     0.008     0.008
+ 3d_l_fw_i_15_15_15                 402     0.005     0.005     0.005     0.005
+ 3d_l_bw_i_15_15_15                 400     0.005     0.005     0.005     0.005
+ register_3d_l_bw_i_27_27_27          1     0.002     0.002     0.002     0.002
+ register_3d_l_fw_i_27_27_27          1     0.002     0.002     0.002     0.002
+ 3d_l_fw_i_9_9_9                    402     0.001     0.001     0.001     0.001
+ 3d_l_bw_i_9_9_9                    400     0.001     0.001     0.001     0.001
+ register_3d_l_fw_i_45_45_45          1     0.001     0.001     0.001     0.001
+ register_3d_l_bw_i_45_45_45          1     0.001     0.001     0.001     0.001
+ register_3d_l_fw_o_27_27_27          1     0.000     0.000     0.000     0.000
+ register_3d_l_bw_o_27_27_27          1     0.000     0.000     0.000     0.000
+ register_3d_l_bw_o_45_45_45          1     0.000     0.000     0.000     0.000
+ register_3d_l_fw_o_45_45_45          1     0.000     0.000     0.000     0.000
+ register_3d_l_bw_i_9_9_9             1     0.000     0.000     0.000     0.000
+ register_3d_l_bw_i_15_15_15          1     0.000     0.000     0.000     0.000
+ register_3d_l_fw_i_15_15_15          1     0.000     0.000     0.000     0.000
+ register_3d_l_fw_i_9_9_9             1     0.000     0.000     0.000     0.000
+ register_3d_l_fw_o_15_15_15          1     0.000     0.000     0.000     0.000
+ register_3d_l_fw_o_9_9_9             1     0.000     0.000     0.000     0.000
+ register_3d_l_bw_o_9_9_9             1     0.000     0.000     0.000     0.000
+ register_3d_l_bw_o_15_15_15          1     0.000     0.000     0.000     0.000
+ -------------------------------------------------------------------------------
+
+ -------------------------------------------------------------------------------
+ -                                                                             -
+ -                          OFFLOAD MEMPOOL STATISTICS                         -
+ -                                                                             -
+ -------------------------------------------------------------------------------
+ Memory consumption                Number of allocations  Used [MiB]  Size [MiB]
+ Host                                                  6           9           9
+ -------------------------------------------------------------------------------
+
+ MEMORY| Estimated peak process memory [MiB]                                 313
+
+ -------------------------------------------------------------------------------
+ ----                             MULTIGRID INFO                            ----
+ -------------------------------------------------------------------------------
+ count for grid        1:          14277          cutoff [a.u.]          300.00
+ count for grid        2:           5754          cutoff [a.u.]          100.00
+ count for grid        3:           4688          cutoff [a.u.]           33.33
+ count for grid        4:           1886          cutoff [a.u.]           11.11
+ total gridlevel count  :          26605
+
+ -------------------------------------------------------------------------------
+ -                                                                             -
+ -                         MESSAGE PASSING PERFORMANCE                         -
+ -                                                                             -
+ -------------------------------------------------------------------------------
+
+ ROUTINE             CALLS      AVE VOLUME [Bytes]
+ MP_Group                6
+ MP_Bcast              200                      4.
+ MP_Allreduce       234710                     19.
+ MP_Sync                 4
+ MP_Alltoall           201                     32.
+ -------------------------------------------------------------------------------
+
+
+ -------------------------------------------------------------------------------
+ -                                                                             -
+ -                           R E F E R E N C E S                               -
+ -                                                                             -
+ -------------------------------------------------------------------------------
+ 
+ CP2K version 2026.2 (Development Version), the CP2K developers group (2026).
+ CP2K is freely available from https://www.cp2k.org/ .
+ 
+ M. Iannuzzi, J. Wilhelm, F. Stein, A. Bussy, H. Elgabarty, D. Golze, A. Hehn, 
+ M. Graml, S. Marek, B. Sertcan Gökmen, C. Schran, H. Forbert, R. Z. 
+ Khaliullin, A. Kozhevnikov, M. Taillefumier, R. Meli, V. V. Rybkin, M. Brehm, 
+ R. Schade, O. Schütt, J. V. Pototschnig, H. Mirhosseini, A. Knüpfer, D. Marx, 
+ M. Krack, J. Hutter, T. D. Kühne.
+ J. Phys. Chem. B 130, 1237-1310 (2026).
+ The CP2K Program Package Made Simple.
+ https://doi.org/10.1021/acs.jpcb.5c05851
+
+ T. D. Kühne, M. Iannuzzi, M. Del Ben, V. V. Rybkin, P. Seewald, F. Stein, T. 
+ Laino, R. Z. Khaliullin, O. Schütt, F. Schiffmann, D. Golze, J. Wilhelm, S. 
+ Chulkov, M. H. Bani-Hashemian, V. Weber, U. Borstnik, M. Taillefumier, A. S. 
+ Jakobovits, A. Lazzaro, H. Pabst, T. Müller, R. Schade, M. Guidon, S. 
+ Andermatt, N. Holmberg, G. K. Schenter, A. Hehn, A. Bussy, F. Belleflamme, G. 
+ Tabacchi, A. Glöß, M. Lass, I. Bethune, C. J. Mundy, C. Plessl, M. Watkins, 
+ J. VandeVondele, M. Krack, J. Hutter.
+ J. Chem. Phys. 152, 194103 (2020).
+ CP2K: An electronic structure and molecular dynamics software package - 
+ Quickstep: Efficient and accurate electronic structure calculations.
+ https://doi.org/10.1063/5.0007045
+
+ A. Togo, I. Tanaka.
+ arXiv, 1808.01590 (2018).
+ Spglib : a software library for crystal symmetry search.
+
+ O. Schuett, P. Messmer, J. Hutter, J. VandeVondele.
+ Electronic Structure Calculations on Graphics Processing Units, 173-190 (2016).
+ GPU-Accelerated Sparse Matrix-Matrix Multiplication for Linear Scaling Density 
+ Functional Theory.
+ https://doi.org/10.1002/9781118670712.ch8
+
+ A. Heinecke, G. Henry, M. Hutchinson, H. Pabst.
+ Proceedings of Intl. Supercomputing Conference, 981-991 (2016).
+ LIBXSMM: Accelerating Small Matrix Multiplications by Runtime Code Generation.
+ https://doi.org/10.1109/SC.2016.83
+
+ U. Borstnik, J. VandeVondele, V. Weber, J. Hutter.
+ Parallel Comput. 40, 47-58 (2014).
+ Sparse matrix multiplication: The distributed block-compressed sparse row 
+ library.
+ https://doi.org/10.1016/j.parco.2014.03.012
+
+ A. Marek, V. Blum, R. Johanni, V. Havu, B. Lang, T. Auckenthaler, A. Heinecke, 
+ H. Bungartz, H. Lederer.
+ J. Phys. Condens. Matter 26, 213201 (2014).
+ The ELPA library: scalable parallel eigenvalue solutions for electronic 
+ structure theory and computational science.
+ https://doi.org/10.1088/0953-8984/26/21/213201
+
+ J. VandeVondele, J. Hutter.
+ J. Chem. Phys. 127, 114105 (2007).
+ Gaussian basis sets for accurate calculations on molecular systems in gas and 
+ condensed phases.
+ https://doi.org/10.1063/1.2770708
+
+ J. VandeVondele, M. Krack, F. Mohamed, M. Parrinello, T. Chassaing, J. Hutter.
+ Comput. Phys. Commun. 167, 103-128 (2005).
+ QUICKSTEP: Fast and accurate density functional calculations using a mixed 
+ Gaussian and plane waves approach.
+ https://doi.org/10.1016/j.cpc.2004.12.014
+
+ M. Krack.
+ Theor. Chem. Acc. 114, 145-152 (2005).
+ Pseudopotentials for H to Kr optimized for gradient-corrected 
+ exchange-correlation functionals.
+ https://doi.org/10.1007/s00214-005-0655-y
+
+ C. Hartwigsen, S. Goedecker, J. Hutter.
+ Phys. Rev. B 58, 3641-3662 (1998).
+ Relativistic separable dual-space Gaussian pseudopotentials from H to Rn.
+ https://doi.org/10.1103/PhysRevB.58.3641
+
+ G. Lippert, J. Hutter, M. Parrinello.
+ Mol. Phys. 92, 477-487 (1997).
+ A hybrid Gaussian and plane wave density functional scheme.
+ https://doi.org/10.1080/002689797170220
+
+ S. Goedecker, M. Teter, J. Hutter.
+ Phys. Rev. B 54, 1703-1710 (1996).
+ Separable dual-space Gaussian pseudopotentials.
+ https://doi.org/10.1103/PhysRevB.54.1703
+
+ J. P. Perdew, K. Burke, M. Ernzerhof.
+ Phys. Rev. Lett. 77, 3865-3868 (1996).
+ Generalized gradient approximation made simple.
+ https://doi.org/10.1103/PhysRevLett.77.3865
+
+ C.-L. Fu, K.-M. Ho.
+ Phys. Rev. B 28, 5480-5486 (1983).
+ First-principles calculation of the equilibrium ground-state properties of 
+ transition metals: Applications to Nb and Mo.
+ https://doi.org/10.1103/PhysRevB.28.5480
+
+ C. G. Broyden.
+ Math. Comput. 19, 577-593 (1965).
+ A class of methods for solving nonlinear simultaneous equations.
+ https://doi.org/10.1090/S0025-5718-1965-0198670-6
+
+
+ -------------------------------------------------------------------------------
+ -                                                                             -
+ -                                T I M I N G                                  -
+ -                                                                             -
+ -------------------------------------------------------------------------------
+ SUBROUTINE                       CALLS  ASD         SELF TIME        TOTAL TIME
+                                MAXIMUM       AVERAGE  MAXIMUM  AVERAGE  MAXIMUM
+ CP2K                                 1  1.0    0.037    0.037  467.147  467.147
+ qs_energies                          1  2.0    0.002    0.002  466.864  466.864
+ scf_env_do_scf                       1  3.0    0.000    0.000  465.329  465.329
+ scf_env_do_scf_inner_loop          200  4.0    5.780    5.780  465.329  465.329
+ qs_ks_update_qs_env                200  5.0    0.002    0.002  230.582  230.582
+ rebuild_ks_matrix                  200  6.0    0.001    0.001  228.383  228.383
+ qs_ks_build_kohn_sham_matrix       200  7.0    0.204    0.204  228.382  228.382
+ sum_up_and_integrate               200  8.0    0.004    0.004  217.416  217.416
+ integrate_v_rspace                 400  9.0    0.010    0.010  217.365  217.365
+ grid_integrate_task_list           400 10.0  216.333  216.333  216.333  216.333
+ qs_rho_update_rho_low              201  5.0    0.001    0.001  216.291  216.291
+ calculate_rho_elec                 402  6.0    0.146    0.146  216.290  216.290
+ grid_collocate_task_list           402  7.0  214.648  214.648  214.648  214.648
+ qs_scf_new_mos_kp                  200  5.0    0.006    0.006    9.882    9.882
+ do_general_diag_kp                 200  6.0    0.058    0.058    9.876    9.876
+ qs_vxc_create                      200  8.0    0.002    0.002    9.659    9.659
+ xc_vxc_pw_create                   200  9.0    0.233    0.233    9.657    9.657
+ -------------------------------------------------------------------------------
+
+ The number of warnings for this run is : 100
+ 
+ -------------------------------------------------------------------------------
+  **** **** ******  **  PROGRAM ENDED AT                 2026-12-25 13:53:01.022
+ ***** ** ***  *** **   PROGRAM RAN ON                                  n2login2
+ **    ****   ******    PROGRAM RAN BY                                  user
+ ***** **    ** ** **   PROGRAM PROCESS ID                               1244513
+  **** **  *******  **  PROGRAM STOPPED IN /scratch/...
