@@ -1,0 +1,1293 @@
+ DBCSR| CPU Multiplication driver                                           XSMM (U)
+ DBCSR| Multrec recursion limit                                              512 (U)
+ DBCSR| Multiplication stack size                                           1000 (D)
+ DBCSR| Maximum elements for images                                    UNLIMITED (U)
+ DBCSR| Multiplicative factor virtual images                                   1 (U)
+ DBCSR| Use multiplication densification                                       T (D)
+ DBCSR| Multiplication size stacks                                             3 (U)
+ DBCSR| Use memory pool for CPU allocation                                     F (U)
+ DBCSR| Number of 3D layers                                               SINGLE (U)
+ DBCSR| Use MPI memory allocation                                              F (U)
+ DBCSR| Use RMA algorithm                                                      F (U)
+ DBCSR| Use Communication thread                                               T (U)
+ DBCSR| Communication thread load                                             87 (D)
+ DBCSR| MPI: My process id                                                     0
+ DBCSR| MPI: Number of processes                                               1
+ DBCSR| OMP: Current number of threads                                         1
+ DBCSR| OMP: Max number of threads                                             1
+ DBCSR| Split modifier for TAS multiplication algorithm                  1.0E+00 (U)
+
+
+  **** **** ******  **  PROGRAM STARTED AT               2026-12-25 11:38:15.408
+ ***** ** ***  *** **   PROGRAM STARTED ON                                login3
+ **    ****   ******    PROGRAM STARTED BY                              user
+ ***** **    ** ** **   PROGRAM PROCESS ID                               1945822
+  **** **  *******  **  PROGRAM STARTED IN /scratch/...
+
+ CP2K| version string:                 CP2K version 2026.2 (Development Version)
+ CP2K| source code revision number:                                   a959cb8435
+ CP2K| cp2kflags: omp libint fftw3 libxc libxc_gpu parallel scalapack spglib ope
+ CP2K|            nblas libwignernj
+ CP2K| is freely available from                            https://www.cp2k.org/
+ CP2K| Program compiled at                                   2026-12-23 01:10:31
+ CP2K| Program compiled on                                                login4
+ CP2K| Program compiled with                                  GCC version 14.3.0
+ CP2K| Program compiled for                                               x86_64
+ CP2K| Program compiled in    /scratch/...
+ CP2K| Program executable     /scratch/...
+ CP2K| Data directory path    /scratch/...
+ CP2K| Input file name        /scratch/...
+
+ GLOBAL| Force Environment number                                              1
+ GLOBAL| Basis set file name                                        BASIS_MOLOPT
+ GLOBAL| Potential file name                                      GTH_POTENTIALS
+ GLOBAL| MM Potential file name                                     MM_POTENTIAL
+ GLOBAL| Coordinate file name                                      __STD_INPUT__
+ GLOBAL| Method name                                                        CP2K
+ GLOBAL| Project name                                                H_chain_1.1
+ GLOBAL| Run type                                                         ENERGY
+ GLOBAL| FFT library                                                     DEFAULT
+ GLOBAL| Diagonalization library                                       ScaLAPACK
+ GLOBAL| Cholesky decomposition library                                ScaLAPACK
+ GLOBAL| DGEMM library                                                      BLAS
+ GLOBAL| Direct generalized diagonalization                            automatic
+ GLOBAL| Orthonormality check for eigenvectors                          DISABLED
+ GLOBAL| Matrix multiplication library                                 ScaLAPACK
+ GLOBAL| All-to-all communication in single precision                          F
+ GLOBAL| Grid backend                                                       AUTO
+ GLOBAL| Global print level                                               MEDIUM
+ GLOBAL| MPI I/O enabled                                                       T
+ GLOBAL| Total number of message passing processes                             1
+ GLOBAL| Number of distributed systems (nodes)                                 1
+ GLOBAL| Number of threads for this process                                    1
+ GLOBAL| This output is from process                                           0
+ GLOBAL| OpenMP stack size per thread (OMP_STACKSIZE)                    default
+ GLOBAL| CPU model name                          AMD EPYC 9655 96-Core Processor
+
+ MEMORY| system memory details [Kb]
+ MEMORY|                        rank 0           min           max       average
+ MEMORY| MemTotal            526935252     526935252     526935252     526935252
+ MEMORY| MemFree             305039084     305039084     305039084     305039084
+ MEMORY| Buffers                  2148          2148          2148          2148
+ MEMORY| Cached               52809700      52809700      52809700      52809700
+ MEMORY| Slab                 28420748      28420748      28420748      28420748
+ MEMORY| SReclaimable         23859596      23859596      23859596      23859596
+ MEMORY| MemLikelyFree       367637524     367637524     367637524     367637524
+
+ GLOBAL| FFT backend in use                                                 FFTW
+ GLOBAL| FFTW guru interface                                                   T
+
+ *** Fundamental physical constants (SI units) ***
+
+ *** Literature: B. J. Mohr and B. N. Taylor,
+ ***             CODATA recommended values of the fundamental physical
+ ***             constants: 2006, Web Version 5.1
+ ***             http://physics.nist.gov/constants
+
+ Speed of light in vacuum (c) [m/s]                         2.99792458000000E+08
+ Magnetic constant or permeability of vacuum [N/A**2]       1.25663706143592E-06
+ Electric constant or permittivity of vacuum [F/m]          8.85418781762039E-12
+ Planck constant (h) [J*s]                                  6.62606896000000E-34
+ Planck constant (h-bar) [J*s]                              1.05457162825177E-34
+ Elementary charge [C]                                      1.60217648700000E-19
+ Electron mass [kg]                                         9.10938215000000E-31
+ Electron g factor [ ]                                     -2.00231930436220E+00
+ Proton mass [kg]                                           1.67262163700000E-27
+ Fine-structure constant                                    7.29735253760000E-03
+ Rydberg constant [1/m]                                     1.09737315685270E+07
+ Avogadro constant [1/mol]                                  6.02214179000000E+23
+ Boltzmann constant [J/K]                                   1.38065040000000E-23
+ Atomic mass unit (u) [kg]                                  1.66053878200000E-27
+ Bohr radius [m]                                            5.29177208590000E-11
+
+ *** Conversion factors ***
+
+ [u] -> [a.u.]                                              1.82288848426455E+03
+ [c] -> [a.u.]                                              1.37035999679000E+02
+ [Angstrom] -> [Bohr] = [a.u.]                              1.88972613288564E+00
+ [a.u.] = [Bohr] -> [Angstrom]                              5.29177208590000E-01
+ [a.u.] -> [s]                                              2.41888432650478E-17
+ [a.u.] -> [fs]                                             2.41888432650478E-02
+ [a.u.] -> [J]                                              4.35974393937059E-18
+ [a.u.] -> [N]                                              8.23872205491840E-08
+ [a.u.] -> [K]                                              3.15774647902944E+05
+ [a.u.] -> [kJ/mol]                                         2.62549961709828E+03
+ [a.u.] -> [kcal/mol]                                       6.27509468713739E+02
+ [a.u.] -> [Pa]                                             2.94210107994716E+13
+ [a.u.] -> [bar]                                            2.94210107994716E+08
+ [a.u.] -> [atm]                                            2.90362800883016E+08
+ [a.u.] -> [m/s]                                            2.18769125413964E+06
+ [a.u.] -> [Angstrom/fs]                                    2.18769125413964E+01
+ [a.u.] -> [eV]                                             2.72113838565563E+01
+ [a.u.] -> [Hz]                                             6.57968392072181E+15
+ [a.u.] -> [1/cm] (wave numbers)                            2.19474631370540E+05
+ [a.u./Bohr**2] -> [1/cm]                                   5.14048714338585E+03
+ 
+
+ CELL| Volume [angstrom^3]:                                            27.500000
+ CELL| Vector a [angstrom]:       5.000     0.000     0.000   |a| =     5.000000
+ CELL| Vector b [angstrom]:       0.000     5.000     0.000   |b| =     5.000000
+ CELL| Vector c [angstrom]:       0.000     0.000     1.100   |c| =     1.100000
+ CELL| Angle (b,c), alpha [degree]:                                    90.000000
+ CELL| Angle (a,c), beta  [degree]:                                    90.000000
+ CELL| Angle (a,b), gamma [degree]:                                    90.000000
+ CELL| Numerically orthorhombic:                                             YES
+ CELL| Periodicity                                                           XYZ
+
+ CELL_REF| Volume [angstrom^3]:                                        27.500000
+ CELL_REF| Vector a [angstrom     5.000     0.000     0.000   |a| =     5.000000
+ CELL_REF| Vector b [angstrom     0.000     5.000     0.000   |b| =     5.000000
+ CELL_REF| Vector c [angstrom     0.000     0.000     1.100   |c| =     1.100000
+ CELL_REF| Angle (b,c), alpha [degree]:                                90.000000
+ CELL_REF| Angle (a,c), beta  [degree]:                                90.000000
+ CELL_REF| Angle (a,b), gamma [degree]:                                90.000000
+ CELL_REF| Numerically orthorhombic:                                         YES
+ CELL_REF| Periodicity                                                       XYZ
+
+ GENERATE|  Preliminary Number of Bonds generated:                             0
+ GENERATE|  Achieved consistency in connectivity generation.
+
+ *******************************************************************************
+ *******************************************************************************
+ **                                                                           **
+ **     #####                         ##              ##                      **
+ **    ##   ##            ##          ##              ##                      **
+ **   ##     ##                       ##            ######                    **
+ **   ##     ##  ##   ##  ##   #####  ##  ##   ####   ##    #####    #####    **
+ **   ##     ##  ##   ##  ##  ##      ## ##   ##      ##   ##   ##  ##   ##   **
+ **   ##  ## ##  ##   ##  ##  ##      ####     ###    ##   ######   ######    **
+ **    ##  ###   ##   ##  ##  ##      ## ##      ##   ##   ##       ##        **
+ **     #######   #####   ##   #####  ##  ##  ####    ##    #####   ##        **
+ **           ##                                                    ##        **
+ **                                                                           **
+ **                                                ... make the atoms dance   **
+ **                                                                           **
+ **            Copyright (C) by CP2K developers group (2000-2026)             **
+ **                      J. Chem. Phys. 152, 194103 (2020)                    **
+ **                                                                           **
+ *******************************************************************************
+
+ *** WARNING in qs_environment.F:2422 :: More ADDED_MOs requested for beta ***
+ *** spin than available.                                                  ***
+
+
+ *** WARNING in qs_environment.F:2441 :: More added MOs requested than     ***
+ *** available. The full set of unoccupied MOs will be used. Use           ***
+ *** 'ADDED_MOS -1' to always use all available MOs and to get rid of this ***
+ *** warning.                                                              ***
+
+
+ DFT| Spin unrestricted (spin-polarized) Kohn-Sham calculation               UKS
+ DFT| Multiplicity                                                             2
+ DFT| Number of spin states                                                    2
+ DFT| Charge                                                                   0
+ DFT| Self-interaction correction (SIC)                                       NO
+ DFT| Cutoffs: density                                              1.000000E-10
+ DFT|          gradient                                             1.000000E-10
+ DFT|          tau                                                  1.000000E-10
+ DFT|          cutoff_smoothing_range                               0.000000E+00
+ DFT| XC density smoothing                                                  NONE
+ DFT| XC derivatives                                                          PW
+
+ FUNCTIONAL| PBE:
+ FUNCTIONAL| J.P.Perdew, K.Burke, M.Ernzerhof, Phys. Rev. Letter, vol. 77, n 18,
+ FUNCTIONAL|  pp. 3865-3868, (1996) {spin polarized}                            
+
+
+ QS| Method:                                                                 GPW
+ QS| Density plane wave grid type                        NON-SPHERICAL FULLSPACE
+ QS| Number of grid levels:                                                    4
+ QS| Density cutoff [a.u.]:                                                100.0
+ QS| Multi grid cutoff [a.u.]: 1) grid level                               100.0
+ QS|                           2) grid level                                33.3
+ QS|                           3) grid level                                11.1
+ QS|                           4) grid level                                 3.7
+ QS| Grid level progression factor:                                          3.0
+ QS| Relative density cutoff [a.u.]:                                        25.0
+ QS| Interaction thresholds: eps_pgf_orb:                                1.0E-06
+ QS|                         eps_filter_matrix:                          0.0E+00
+ QS|                         eps_core_charge:                            1.0E-14
+ QS|                         eps_rho_gspace:                             1.0E-12
+ QS|                         eps_rho_rspace:                             1.0E-12
+ QS|                         eps_gvg_rspace:                             1.0E-06
+ QS|                         eps_ppl:                                    1.0E-02
+ QS|                         eps_ppnl:                                   1.0E-08
+
+
+ ATOMIC KIND INFORMATION
+
+  1. Atomic kind: H                                     Number of atoms:       1
+
+     Orbital Basis Set                                     DZVP-MOLOPT-SR-GTH-q1
+
+       Number of orbital shell sets:                                           1
+       Number of orbital shells:                                               3
+       Number of primitive Cartesian functions:                                5
+       Number of Cartesian basis functions:                                    5
+       Number of spherical basis functions:                                    5
+       Norm type:                                                              2
+
+       Normalised Cartesian orbitals:
+
+                        Set   Shell   Orbital            Exponent    Coefficient
+
+                          1       1    2s               10.068468      -0.133023
+                                                         2.680223      -0.177618
+                                                         0.791502      -0.258419
+                                                         0.239116      -0.107525
+                                                         0.082193      -0.014019
+
+                          1       2    3s               10.068468       0.344673
+                                                         2.680223       1.819821
+                                                         0.791502      -0.999069
+                                                         0.239116       0.017430
+                                                         0.082193       0.082660
+
+                          1       3    3px              10.068468       0.155326
+                                                         2.680223       0.367157
+                                                         0.791502       0.311480
+                                                         0.239116       0.080105
+                                                         0.082193       0.033440
+                          1       3    3py              10.068468       0.155326
+                                                         2.680223       0.367157
+                                                         0.791502       0.311480
+                                                         0.239116       0.080105
+                                                         0.082193       0.033440
+                          1       3    3pz              10.068468       0.155326
+                                                         2.680223       0.367157
+                                                         0.791502       0.311480
+                                                         0.239116       0.080105
+                                                         0.082193       0.033440
+
+       Atomic covalent radius [Angstrom]:                                  0.320
+
+       Atomic van der Waals radius [Angstrom]:                             1.090
+
+     GTH Potential information for                                    GTH-PBE-q1
+
+       Description:                       Goedecker-Teter-Hutter pseudopotential
+                                           Goedecker et al., PRB 54, 1703 (1996)
+                                          Hartwigsen et al., PRB 58, 3641 (1998)
+                                                      Krack, TCA 114, 145 (2005)
+
+       Gaussian exponent of the core charge distribution:              12.500000
+       Electronic configuration (s p d ...):                                   1
+
+       Parameters of the local part of the GTH pseudopotential:
+
+                          rloc        C1          C2          C3          C4
+                        0.200000   -4.178900    0.724463
+
+
+ MOLECULE KIND INFORMATION
+
+
+ All atoms are their own molecule, skipping detailed information
+
+
+ TOTAL NUMBERS AND MAXIMUM NUMBERS
+
+  Total number of            - Atomic kinds:                                   1
+                             - Atoms:                                          1
+                             - Shell sets:                                     1
+                             - Shells:                                         3
+                             - Primitive Cartesian functions:                  5
+                             - Cartesian basis functions:                      5
+                             - Spherical basis functions:                      5
+
+  Maximum angular momentum of- Orbital basis functions:                        1
+                             - Local part of the GTH pseudopotential:          2
+
+
+ MODULE QUICKSTEP: ATOMIC COORDINATES IN ANGSTROM
+
+   Atom Kind Element         X             Y             Z       Z(eff)     Mass
+      1    1 H     1      0.000000      0.000000      0.000000   1.0000   1.0079
+
+
+
+ SCF PARAMETERS         Density guess:                                    ATOMIC
+                        --------------------------------------------------------
+                        max_scf:                                             100
+                        max_scf_history:                                       0
+                        max_diis:                                              4
+                        --------------------------------------------------------
+                        eps_scf:                                        1.00E-07
+                        eps_scf_history:                                0.00E+00
+                        eps_diis:                                       1.00E-01
+                        eps_eigval:                                     1.00E-05
+                        --------------------------------------------------------
+                        level_shift [a.u.]:                             0.000000
+                        SCF update method:                                MIXING
+                        added MOs                                         4    5
+                        --------------------------------------------------------
+                        Mixing method:                            BROYDEN_MIXING
+                                                charge density mixing in g-space
+                        --------------------------------------------------------
+                        No outer SCF
+
+ PW_GRID| Information for grid number                                          1
+ PW_GRID| Cutoff [a.u.]                                                    100.0
+ PW_GRID| spherical cutoff:                                                   NO
+ PW_GRID|   Bounds   1            -22      22                Points:          45
+ PW_GRID|   Bounds   2            -22      22                Points:          45
+ PW_GRID|   Bounds   3             -4       4                Points:           9
+ PW_GRID| Volume element (a.u.^3)  0.1018E-01     Volume (a.u.^3)       185.5792
+ PW_GRID| Grid span                                                    FULLSPACE
+
+ PW_GRID| Information for grid number                                          2
+ PW_GRID| Number of the reference grid                                         1
+ PW_GRID| Cutoff [a.u.]                                                     33.3
+ PW_GRID| spherical cutoff:                                                   NO
+ PW_GRID|   Bounds   1            -12      12                Points:          25
+ PW_GRID|   Bounds   2            -12      12                Points:          25
+ PW_GRID|   Bounds   3             -3       2                Points:           6
+ PW_GRID| Volume element (a.u.^3)  0.4949E-01     Volume (a.u.^3)       185.5792
+ PW_GRID| Grid span                                                    FULLSPACE
+
+ PW_GRID| Information for grid number                                          3
+ PW_GRID| Number of the reference grid                                         1
+ PW_GRID| Cutoff [a.u.]                                                     11.1
+ PW_GRID| spherical cutoff:                                                   NO
+ PW_GRID|   Bounds   1             -7       7                Points:          15
+ PW_GRID|   Bounds   2             -7       7                Points:          15
+ PW_GRID|   Bounds   3             -2       1                Points:           4
+ PW_GRID| Volume element (a.u.^3)  0.2062         Volume (a.u.^3)       185.5792
+ PW_GRID| Grid span                                                    FULLSPACE
+
+ PW_GRID| Information for grid number                                          4
+ PW_GRID| Number of the reference grid                                         1
+ PW_GRID| Cutoff [a.u.]                                                      3.7
+ PW_GRID| spherical cutoff:                                                   NO
+ PW_GRID|   Bounds   1             -4       4                Points:           9
+ PW_GRID|   Bounds   2             -4       4                Points:           9
+ PW_GRID|   Bounds   3             -1       0                Points:           2
+ PW_GRID| Volume element (a.u.^3)   1.146         Volume (a.u.^3)       185.5792
+ PW_GRID| Grid span                                                    FULLSPACE
+
+ POISSON| Solver                                                        PERIODIC
+ POISSON| Periodicity                                                        XYZ
+
+ RS_GRID| Information for grid number                                          1
+ RS_GRID|   Bounds   1            -22      22                Points:          45
+ RS_GRID|   Bounds   2            -22      22                Points:          45
+ RS_GRID|   Bounds   3             -4       4                Points:           9
+
+ RS_GRID| Information for grid number                                          2
+ RS_GRID|   Bounds   1            -12      12                Points:          25
+ RS_GRID|   Bounds   2            -12      12                Points:          25
+ RS_GRID|   Bounds   3             -3       2                Points:           6
+
+ RS_GRID| Information for grid number                                          3
+ RS_GRID|   Bounds   1             -7       7                Points:          15
+ RS_GRID|   Bounds   2             -7       7                Points:          15
+ RS_GRID|   Bounds   3             -2       1                Points:           4
+
+ RS_GRID| Information for grid number                                          4
+ RS_GRID|   Bounds   1             -4       4                Points:           9
+ RS_GRID|   Bounds   2             -4       4                Points:           9
+ RS_GRID|   Bounds   3             -1       0                Points:           2
+
+ *******************************************************************************
+                                    Kpoints
+ *******************************************************************************
+ BRILLOUIN| K-point scheme                                        Monkhorst-Pack
+ BRILLOUIN| K-Point grid                                             1    1    3
+ BRILLOUIN| K-point symmetry accuracy                               0.100000E-05
+ BRILLOUIN| K-Point point group symmetrization                                ON
+ BRILLOUIN| Symmetry backend                                               K290
+ BRILLOUIN| Symmetry reduction method                                      K290
+ BRILLOUIN| Wavefunction type                                            COMPLEX
+ BRILLOUIN| Number of k-points                                                 2
+ *******************************************************************************
+
+ Extrapolation method: initial_guess
+
+ Atomic guess: The first density matrix is obtained in terms of atomic orbitals
+               and electronic configurations assigned to each atomic kind
+
+ Guess for atomic kind: H
+
+ Electronic structure
+    Total number of core electrons                                          0.00
+    Total number of valence electrons                                       1.00
+    Total number of electrons                                               1.00
+    Multiplicity                                                         doublet
+    Alpha Electrons
+    S      1.00
+    Beta Electrons
+    S      0.00
+
+
+ *******************************************************************************
+                  Iteration          Convergence                     Energy [au]
+ *******************************************************************************
+                          1        0.634999E-03                  -0.423790256490
+                          2        0.223877E-04                  -0.423790286352
+                          3        0.435333E-10                  -0.423790286389
+
+ Energy components [Hartree]           Total Energy ::           -0.423790286389
+                                        Band Energy ::           -0.144881321374
+                                     Kinetic Energy ::            0.771861372042
+                                   Potential Energy ::           -1.195651658432
+                                      Virial (-V/T) ::            1.549049740976
+                                        Core Energy ::           -0.456073849430
+                                          XC Energy ::           -0.362753949166
+                                     Coulomb Energy ::            0.395037512207
+                       Total Pseudopotential Energy ::           -1.238980240928
+                       Local Pseudopotential Energy ::           -1.238980240928
+                    Nonlocal Pseudopotential Energy ::            0.000000000000
+                                        Confinement ::            0.110450194555
+
+ Orbital energies  State     Spin  L     Occupation   Energy[a.u.]    Energy[eV]
+
+                       1    alpha  0          1.000      -0.144881     -3.942421
+                       1     beta  0          0.000       0.144340      3.927679
+
+
+ Total Electron Density at R=0:                                         0.426205
+
+ Spin 1
+ Re-scaling the density matrix to get the right number of electrons for spin 1
+                  # Electrons              Trace(P)               Scaling factor
+                            1                 1.000                        1.000
+
+ Spin 2
+ Re-scaling the density matrix to get the right number of electrons for spin 2
+                  # Electrons              Trace(P)               Scaling factor
+                            0                 0.000                        0.000
+
+ Spin 1
+
+ Number of electrons:                                                          1
+ Number of occupied orbitals:                                                  1
+ Number of molecular orbitals:                                                 5
+
+ Spin 2
+
+ Number of electrons:                                                          0
+ Number of occupied orbitals:                                                  0
+ Number of molecular orbitals:                                                 5
+
+ Number of orbital functions:                                                  5
+ Number of independent orbital functions:                                      5
+
+
+ SCF WAVEFUNCTION OPTIMIZATION
+
+  Step     Update method      Time    Convergence         Total energy    Change
+  ------------------------------------------------------------------------------
+
+ *** WARNING in kpoint_methods.F:1572 :: RELAX_MULTIPLICITY: the number of ***
+ *** electrons is wrong, because the highest occupied level can only be    ***
+ *** filled partially. Use SCF%SMEAR.                                      ***
+
+     1 NoMix/Diag. 0.20E+00    0.0     0.87576192        -0.5044193156 -5.04E-01
+
+ *** WARNING in kpoint_methods.F:1572 :: RELAX_MULTIPLICITY: the number of ***
+ *** electrons is wrong, because the highest occupied level can only be    ***
+ *** filled partially. Use SCF%SMEAR.                                      ***
+
+     2 Broy./Diag. 0.20E+00    0.1     0.71710830        -0.2956331105  2.09E-01
+
+ *** WARNING in kpoint_methods.F:1572 :: RELAX_MULTIPLICITY: the number of ***
+ *** electrons is wrong, because the highest occupied level can only be    ***
+ *** filled partially. Use SCF%SMEAR.                                      ***
+
+     3 Broy./Diag. 0.20E+00    0.1     0.00004807        -0.9730082164 -6.77E-01
+
+ *** WARNING in kpoint_methods.F:1572 :: RELAX_MULTIPLICITY: the number of ***
+ *** electrons is wrong, because the highest occupied level can only be    ***
+ *** filled partially. Use SCF%SMEAR.                                      ***
+
+     4 Broy./Diag. 0.20E+00    0.1     0.71503528        -0.5455792647  4.27E-01
+
+ *** WARNING in kpoint_methods.F:1572 :: RELAX_MULTIPLICITY: the number of ***
+ *** electrons is wrong, because the highest occupied level can only be    ***
+ *** filled partially. Use SCF%SMEAR.                                      ***
+
+     5 Broy./Diag. 0.20E+00    0.1     0.71344732        -0.0172363830  5.28E-01
+
+ *** WARNING in kpoint_methods.F:1572 :: RELAX_MULTIPLICITY: the number of ***
+ *** electrons is wrong, because the highest occupied level can only be    ***
+ *** filled partially. Use SCF%SMEAR.                                      ***
+
+     6 Broy./Diag. 0.20E+00    0.1     0.70587639        -0.7232556459 -7.06E-01
+
+ *** WARNING in kpoint_methods.F:1572 :: RELAX_MULTIPLICITY: the number of ***
+ *** electrons is wrong, because the highest occupied level can only be    ***
+ *** filled partially. Use SCF%SMEAR.                                      ***
+
+     7 Broy./Diag. 0.20E+00    0.1     0.00896480        -0.1224871712  6.01E-01
+
+ *** WARNING in kpoint_methods.F:1572 :: RELAX_MULTIPLICITY: the number of ***
+ *** electrons is wrong, because the highest occupied level can only be    ***
+ *** filled partially. Use SCF%SMEAR.                                      ***
+
+     8 Broy./Diag. 0.20E+00    0.1     0.69811125        -0.1635358317 -4.10E-02
+
+ *** WARNING in kpoint_methods.F:1572 :: RELAX_MULTIPLICITY: the number of ***
+ *** electrons is wrong, because the highest occupied level can only be    ***
+ *** filled partially. Use SCF%SMEAR.                                      ***
+
+     9 Broy./Diag. 0.20E+00    0.1     0.00026231        -0.8192631103 -6.56E-01
+
+ *** WARNING in kpoint_methods.F:1572 :: RELAX_MULTIPLICITY: the number of ***
+ *** electrons is wrong, because the highest occupied level can only be    ***
+ *** filled partially. Use SCF%SMEAR.                                      ***
+
+    10 Broy./Diag. 0.20E+00    0.1     0.00105406        -0.7482843037  7.10E-02
+
+ *** WARNING in kpoint_methods.F:1572 :: RELAX_MULTIPLICITY: the number of ***
+ *** electrons is wrong, because the highest occupied level can only be    ***
+ *** filled partially. Use SCF%SMEAR.                                      ***
+
+    11 Broy./Diag. 0.20E+00    0.1     0.00042472        -0.7213191554  2.70E-02
+
+ *** WARNING in kpoint_methods.F:1572 :: RELAX_MULTIPLICITY: the number of ***
+ *** electrons is wrong, because the highest occupied level can only be    ***
+ *** filled partially. Use SCF%SMEAR.                                      ***
+
+    12 Broy./Diag. 0.20E+00    0.1     0.00100670        -0.6423899261  7.89E-02
+
+ *** WARNING in kpoint_methods.F:1572 :: RELAX_MULTIPLICITY: the number of ***
+ *** electrons is wrong, because the highest occupied level can only be    ***
+ *** filled partially. Use SCF%SMEAR.                                      ***
+
+    13 Broy./Diag. 0.20E+00    0.1     0.73020971        -0.4847214872  1.58E-01
+
+ *** WARNING in kpoint_methods.F:1572 :: RELAX_MULTIPLICITY: the number of ***
+ *** electrons is wrong, because the highest occupied level can only be    ***
+ *** filled partially. Use SCF%SMEAR.                                      ***
+
+    14 Broy./Diag. 0.20E+00    0.1     0.73195922        -0.2109403117  2.74E-01
+
+ *** WARNING in kpoint_methods.F:1572 :: RELAX_MULTIPLICITY: the number of ***
+ *** electrons is wrong, because the highest occupied level can only be    ***
+ *** filled partially. Use SCF%SMEAR.                                      ***
+
+    15 Broy./Diag. 0.20E+00    0.1     0.71640107        -0.6701078263 -4.59E-01
+
+ *** WARNING in kpoint_methods.F:1572 :: RELAX_MULTIPLICITY: the number of ***
+ *** electrons is wrong, because the highest occupied level can only be    ***
+ *** filled partially. Use SCF%SMEAR.                                      ***
+
+    16 Broy./Diag. 0.20E+00    0.1     0.71605361        -0.1703147433  5.00E-01
+
+ *** WARNING in kpoint_methods.F:1572 :: RELAX_MULTIPLICITY: the number of ***
+ *** electrons is wrong, because the highest occupied level can only be    ***
+ *** filled partially. Use SCF%SMEAR.                                      ***
+
+    17 Broy./Diag. 0.20E+00    0.1     0.70430938        -0.7630068040 -5.93E-01
+
+ *** WARNING in kpoint_methods.F:1572 :: RELAX_MULTIPLICITY: the number of ***
+ *** electrons is wrong, because the highest occupied level can only be    ***
+ *** filled partially. Use SCF%SMEAR.                                      ***
+
+    18 Broy./Diag. 0.20E+00    0.1     0.70432582        -0.1756225257  5.87E-01
+
+ *** WARNING in kpoint_methods.F:1572 :: RELAX_MULTIPLICITY: the number of ***
+ *** electrons is wrong, because the highest occupied level can only be    ***
+ *** filled partially. Use SCF%SMEAR.                                      ***
+
+    19 Broy./Diag. 0.20E+00    0.1     0.00092757        -0.7916391297 -6.16E-01
+
+ *** WARNING in kpoint_methods.F:1572 :: RELAX_MULTIPLICITY: the number of ***
+ *** electrons is wrong, because the highest occupied level can only be    ***
+ *** filled partially. Use SCF%SMEAR.                                      ***
+
+    20 Broy./Diag. 0.20E+00    0.1     0.71102099        -0.7057673649  8.59E-02
+
+ *** WARNING in kpoint_methods.F:1572 :: RELAX_MULTIPLICITY: the number of ***
+ *** electrons is wrong, because the highest occupied level can only be    ***
+ *** filled partially. Use SCF%SMEAR.                                      ***
+
+    21 Broy./Diag. 0.20E+00    0.1     0.01694716        -0.1516675447  5.54E-01
+
+ *** WARNING in kpoint_methods.F:1572 :: RELAX_MULTIPLICITY: the number of ***
+ *** electrons is wrong, because the highest occupied level can only be    ***
+ *** filled partially. Use SCF%SMEAR.                                      ***
+
+    22 Broy./Diag. 0.20E+00    0.1     0.69490427        -0.2258682032 -7.42E-02
+
+ *** WARNING in kpoint_methods.F:1572 :: RELAX_MULTIPLICITY: the number of ***
+ *** electrons is wrong, because the highest occupied level can only be    ***
+ *** filled partially. Use SCF%SMEAR.                                      ***
+
+    23 Broy./Diag. 0.20E+00    0.1     0.00266595        -0.7328045971 -5.07E-01
+
+ *** WARNING in kpoint_methods.F:1572 :: RELAX_MULTIPLICITY: the number of ***
+ *** electrons is wrong, because the highest occupied level can only be    ***
+ *** filled partially. Use SCF%SMEAR.                                      ***
+
+    24 Broy./Diag. 0.20E+00    0.1     0.71612443        -0.6585148824  7.43E-02
+
+ *** WARNING in kpoint_methods.F:1572 :: RELAX_MULTIPLICITY: the number of ***
+ *** electrons is wrong, because the highest occupied level can only be    ***
+ *** filled partially. Use SCF%SMEAR.                                      ***
+
+    25 Broy./Diag. 0.20E+00    0.1     0.02968130        -0.1948039547  4.64E-01
+
+ *** WARNING in kpoint_methods.F:1572 :: RELAX_MULTIPLICITY: the number of ***
+ *** electrons is wrong, because the highest occupied level can only be    ***
+ *** filled partially. Use SCF%SMEAR.                                      ***
+
+    26 Broy./Diag. 0.20E+00    0.1     0.00867058        -0.2508662877 -5.61E-02
+
+ *** WARNING in kpoint_methods.F:1572 :: RELAX_MULTIPLICITY: the number of ***
+ *** electrons is wrong, because the highest occupied level can only be    ***
+ *** filled partially. Use SCF%SMEAR.                                      ***
+
+    27 Broy./Diag. 0.20E+00    0.1     0.01367000        -0.3242862170 -7.34E-02
+    28 Broy./Diag. 0.20E+00    0.1     0.66636196        -0.3423900453 -1.81E-02
+    29 Broy./Diag. 0.20E+00    0.1     0.00189008        -0.9433459353 -6.01E-01
+    30 Broy./Diag. 0.20E+00    0.1     0.01561255        -0.9421109086  1.24E-03
+    31 Broy./Diag. 0.20E+00    0.1     0.01495378        -0.9431258115 -1.01E-03
+    32 Broy./Diag. 0.20E+00    0.1     0.12273469        -0.9439954253 -8.70E-04
+
+ *** WARNING in kpoint_methods.F:1572 :: RELAX_MULTIPLICITY: the number of ***
+ *** electrons is wrong, because the highest occupied level can only be    ***
+ *** filled partially. Use SCF%SMEAR.                                      ***
+
+    33 Broy./Diag. 0.20E+00    0.1     0.71614524        -0.4852496499  4.59E-01
+
+ *** WARNING in kpoint_methods.F:1572 :: RELAX_MULTIPLICITY: the number of ***
+ *** electrons is wrong, because the highest occupied level can only be    ***
+ *** filled partially. Use SCF%SMEAR.                                      ***
+
+    34 Broy./Diag. 0.20E+00    0.1     0.03273615        -0.2066943591  2.79E-01
+    35 Broy./Diag. 0.20E+00    0.1     0.68298131        -0.3779843127 -1.71E-01
+    36 Broy./Diag. 0.20E+00    0.1     0.03440865        -0.8648860244 -4.87E-01
+    37 Broy./Diag. 0.20E+00    0.1     0.02699589        -0.8874230613 -2.25E-02
+    38 Broy./Diag. 0.20E+00    0.1     0.00021301        -0.8784417245  8.98E-03
+
+ *** WARNING in kpoint_methods.F:1572 :: RELAX_MULTIPLICITY: the number of ***
+ *** electrons is wrong, because the highest occupied level can only be    ***
+ *** filled partially. Use SCF%SMEAR.                                      ***
+
+    39 Broy./Diag. 0.20E+00    0.1     0.69283192        -0.6391873815  2.39E-01
+    40 Broy./Diag. 0.20E+00    0.1     0.69250821        -0.3173570673  3.22E-01
+
+ *** WARNING in kpoint_methods.F:1572 :: RELAX_MULTIPLICITY: the number of ***
+ *** electrons is wrong, because the highest occupied level can only be    ***
+ *** filled partially. Use SCF%SMEAR.                                      ***
+
+    41 Broy./Diag. 0.20E+00    0.1     0.07573395        -0.7574225368 -4.40E-01
+
+ *** WARNING in kpoint_methods.F:1572 :: RELAX_MULTIPLICITY: the number of ***
+ *** electrons is wrong, because the highest occupied level can only be    ***
+ *** filled partially. Use SCF%SMEAR.                                      ***
+
+    42 Broy./Diag. 0.20E+00    0.1     0.68681186        -0.8338077378 -7.64E-02
+
+ *** WARNING in kpoint_methods.F:1572 :: RELAX_MULTIPLICITY: the number of ***
+ *** electrons is wrong, because the highest occupied level can only be    ***
+ *** filled partially. Use SCF%SMEAR.                                      ***
+
+    43 Broy./Diag. 0.20E+00    0.1     0.68682610        -0.2392683625  5.95E-01
+
+ *** WARNING in kpoint_methods.F:1572 :: RELAX_MULTIPLICITY: the number of ***
+ *** electrons is wrong, because the highest occupied level can only be    ***
+ *** filled partially. Use SCF%SMEAR.                                      ***
+
+    44 Broy./Diag. 0.20E+00    0.1     0.67824403        -0.8964892108 -6.57E-01
+
+ *** WARNING in kpoint_methods.F:1572 :: RELAX_MULTIPLICITY: the number of ***
+ *** electrons is wrong, because the highest occupied level can only be    ***
+ *** filled partially. Use SCF%SMEAR.                                      ***
+
+    45 Broy./Diag. 0.20E+00    0.1     0.67844502        -0.2685205922  6.28E-01
+
+ *** WARNING in kpoint_methods.F:1572 :: RELAX_MULTIPLICITY: the number of ***
+ *** electrons is wrong, because the highest occupied level can only be    ***
+ *** filled partially. Use SCF%SMEAR.                                      ***
+
+    46 Broy./Diag. 0.20E+00    0.1     0.00009388        -0.9378241214 -6.69E-01
+
+ *** WARNING in kpoint_methods.F:1572 :: RELAX_MULTIPLICITY: the number of ***
+ *** electrons is wrong, because the highest occupied level can only be    ***
+ *** filled partially. Use SCF%SMEAR.                                      ***
+
+    47 Broy./Diag. 0.20E+00    0.1     0.00091676        -0.9059927599  3.18E-02
+
+ *** WARNING in kpoint_methods.F:1572 :: RELAX_MULTIPLICITY: the number of ***
+ *** electrons is wrong, because the highest occupied level can only be    ***
+ *** filled partially. Use SCF%SMEAR.                                      ***
+
+    48 Broy./Diag. 0.20E+00    0.1     0.68335735        -0.8933263018  1.27E-02
+
+ *** WARNING in kpoint_methods.F:1572 :: RELAX_MULTIPLICITY: the number of ***
+ *** electrons is wrong, because the highest occupied level can only be    ***
+ *** filled partially. Use SCF%SMEAR.                                      ***
+
+    49 Broy./Diag. 0.20E+00    0.1     0.01109309        -0.2832545544  6.10E-01
+    50 Broy./Diag. 0.20E+00    0.1     0.67333773        -0.3447084244 -6.15E-02
+    51 Broy./Diag. 0.20E+00    0.1     0.02119474        -0.8285881874 -4.84E-01
+
+ *** WARNING in kpoint_methods.F:1572 :: RELAX_MULTIPLICITY: the number of ***
+ *** electrons is wrong, because the highest occupied level can only be    ***
+ *** filled partially. Use SCF%SMEAR.                                      ***
+
+    52 Broy./Diag. 0.20E+00    0.1     0.06851188        -0.7677973697  6.08E-02
+
+ *** WARNING in kpoint_methods.F:1572 :: RELAX_MULTIPLICITY: the number of ***
+ *** electrons is wrong, because the highest occupied level can only be    ***
+ *** filled partially. Use SCF%SMEAR.                                      ***
+
+    53 Broy./Diag. 0.20E+00    0.1     0.00178147        -0.8175492060 -4.98E-02
+
+ *** WARNING in kpoint_methods.F:1572 :: RELAX_MULTIPLICITY: the number of ***
+ *** electrons is wrong, because the highest occupied level can only be    ***
+ *** filled partially. Use SCF%SMEAR.                                      ***
+
+    54 Broy./Diag. 0.20E+00    0.1     0.00121757        -0.7384211843  7.91E-02
+
+ *** WARNING in kpoint_methods.F:1572 :: RELAX_MULTIPLICITY: the number of ***
+ *** electrons is wrong, because the highest occupied level can only be    ***
+ *** filled partially. Use SCF%SMEAR.                                      ***
+
+    55 Broy./Diag. 0.20E+00    0.1     0.00240183        -0.5573956883  1.81E-01
+
+ *** WARNING in kpoint_methods.F:1572 :: RELAX_MULTIPLICITY: the number of ***
+ *** electrons is wrong, because the highest occupied level can only be    ***
+ *** filled partially. Use SCF%SMEAR.                                      ***
+
+    56 Broy./Diag. 0.20E+00    0.1     0.71259912        -0.5687473741 -1.14E-02
+    57 Broy./Diag. 0.20E+00    0.1     0.71571331        -0.3560606791  2.13E-01
+
+ *** WARNING in kpoint_methods.F:1572 :: RELAX_MULTIPLICITY: the number of ***
+ *** electrons is wrong, because the highest occupied level can only be    ***
+ *** filled partially. Use SCF%SMEAR.                                      ***
+
+    58 Broy./Diag. 0.20E+00    0.1     0.07261375        -0.5514436005 -1.95E-01
+
+ *** WARNING in kpoint_methods.F:1572 :: RELAX_MULTIPLICITY: the number of ***
+ *** electrons is wrong, because the highest occupied level can only be    ***
+ *** filled partially. Use SCF%SMEAR.                                      ***
+
+    59 Broy./Diag. 0.20E+00    0.1     0.00232503        -0.8533317255 -3.02E-01
+
+ *** WARNING in kpoint_methods.F:1572 :: RELAX_MULTIPLICITY: the number of ***
+ *** electrons is wrong, because the highest occupied level can only be    ***
+ *** filled partially. Use SCF%SMEAR.                                      ***
+
+    60 Broy./Diag. 0.20E+00    0.1     0.00063915        -0.8908833087 -3.76E-02
+
+ *** WARNING in kpoint_methods.F:1572 :: RELAX_MULTIPLICITY: the number of ***
+ *** electrons is wrong, because the highest occupied level can only be    ***
+ *** filled partially. Use SCF%SMEAR.                                      ***
+
+    61 Broy./Diag. 0.20E+00    0.1     0.70292697        -0.7240277849  1.67E-01
+    62 Broy./Diag. 0.20E+00    0.1     0.70366129        -0.3178592303  4.06E-01
+
+ *** WARNING in kpoint_methods.F:1572 :: RELAX_MULTIPLICITY: the number of ***
+ *** electrons is wrong, because the highest occupied level can only be    ***
+ *** filled partially. Use SCF%SMEAR.                                      ***
+
+    63 Broy./Diag. 0.20E+00    0.1     0.69604485        -0.6351753368 -3.17E-01
+
+ *** WARNING in kpoint_methods.F:1572 :: RELAX_MULTIPLICITY: the number of ***
+ *** electrons is wrong, because the highest occupied level can only be    ***
+ *** filled partially. Use SCF%SMEAR.                                      ***
+
+    64 Broy./Diag. 0.20E+00    0.1     0.69575523        -0.2742502513  3.61E-01
+
+ *** WARNING in kpoint_methods.F:1572 :: RELAX_MULTIPLICITY: the number of ***
+ *** electrons is wrong, because the highest occupied level can only be    ***
+ *** filled partially. Use SCF%SMEAR.                                      ***
+
+    65 Broy./Diag. 0.20E+00    0.1     0.68299720        -0.8816770074 -6.07E-01
+
+ *** WARNING in kpoint_methods.F:1572 :: RELAX_MULTIPLICITY: the number of ***
+ *** electrons is wrong, because the highest occupied level can only be    ***
+ *** filled partially. Use SCF%SMEAR.                                      ***
+
+    66 Broy./Diag. 0.20E+00    0.1     0.68288237        -0.2694477411  6.12E-01
+
+ *** WARNING in kpoint_methods.F:1572 :: RELAX_MULTIPLICITY: the number of ***
+ *** electrons is wrong, because the highest occupied level can only be    ***
+ *** filled partially. Use SCF%SMEAR.                                      ***
+
+    67 Broy./Diag. 0.20E+00    0.1     0.67880234        -0.9094098587 -6.40E-01
+
+ *** WARNING in kpoint_methods.F:1572 :: RELAX_MULTIPLICITY: the number of ***
+ *** electrons is wrong, because the highest occupied level can only be    ***
+ *** filled partially. Use SCF%SMEAR.                                      ***
+
+    68 Broy./Diag. 0.20E+00    0.1     0.67889855        -0.2892980977  6.20E-01
+
+ *** WARNING in kpoint_methods.F:1572 :: RELAX_MULTIPLICITY: the number of ***
+ *** electrons is wrong, because the highest occupied level can only be    ***
+ *** filled partially. Use SCF%SMEAR.                                      ***
+
+    69 Broy./Diag. 0.20E+00    0.1     0.67630471        -0.9291976336 -6.40E-01
+
+ *** WARNING in kpoint_methods.F:1572 :: RELAX_MULTIPLICITY: the number of ***
+ *** electrons is wrong, because the highest occupied level can only be    ***
+ *** filled partially. Use SCF%SMEAR.                                      ***
+
+    70 Broy./Diag. 0.20E+00    0.1     0.67613230        -0.2757322578  6.53E-01
+
+ *** WARNING in kpoint_methods.F:1572 :: RELAX_MULTIPLICITY: the number of ***
+ *** electrons is wrong, because the highest occupied level can only be    ***
+ *** filled partially. Use SCF%SMEAR.                                      ***
+
+    71 Broy./Diag. 0.20E+00    0.1     0.67684129        -0.9267534625 -6.51E-01
+
+ *** WARNING in kpoint_methods.F:1572 :: RELAX_MULTIPLICITY: the number of ***
+ *** electrons is wrong, because the highest occupied level can only be    ***
+ *** filled partially. Use SCF%SMEAR.                                      ***
+
+    72 Broy./Diag. 0.20E+00    0.1     0.00176116        -0.2673683598  6.59E-01
+
+ *** WARNING in kpoint_methods.F:1572 :: RELAX_MULTIPLICITY: the number of ***
+ *** electrons is wrong, because the highest occupied level can only be    ***
+ *** filled partially. Use SCF%SMEAR.                                      ***
+
+    73 Broy./Diag. 0.20E+00    0.1     0.67514822        -0.2886174812 -2.12E-02
+
+ *** WARNING in kpoint_methods.F:1572 :: RELAX_MULTIPLICITY: the number of ***
+ *** electrons is wrong, because the highest occupied level can only be    ***
+ *** filled partially. Use SCF%SMEAR.                                      ***
+
+    74 Broy./Diag. 0.20E+00    0.1     0.00015818        -0.9505011067 -6.62E-01
+
+ *** WARNING in kpoint_methods.F:1572 :: RELAX_MULTIPLICITY: the number of ***
+ *** electrons is wrong, because the highest occupied level can only be    ***
+ *** filled partially. Use SCF%SMEAR.                                      ***
+
+    75 Broy./Diag. 0.20E+00    0.1     0.00122275        -0.8852837465  6.52E-02
+
+ *** WARNING in kpoint_methods.F:1572 :: RELAX_MULTIPLICITY: the number of ***
+ *** electrons is wrong, because the highest occupied level can only be    ***
+ *** filled partially. Use SCF%SMEAR.                                      ***
+
+    76 Broy./Diag. 0.20E+00    0.1     0.70021944        -0.7749120481  1.10E-01
+
+ *** WARNING in kpoint_methods.F:1572 :: RELAX_MULTIPLICITY: the number of ***
+ *** electrons is wrong, because the highest occupied level can only be    ***
+ *** filled partially. Use SCF%SMEAR.                                      ***
+
+    77 Broy./Diag. 0.20E+00    0.1     0.70060676        -0.2587809573  5.16E-01
+
+ *** WARNING in kpoint_methods.F:1572 :: RELAX_MULTIPLICITY: the number of ***
+ *** electrons is wrong, because the highest occupied level can only be    ***
+ *** filled partially. Use SCF%SMEAR.                                      ***
+
+    78 Broy./Diag. 0.20E+00    0.1     0.69819932        -0.7963869035 -5.38E-01
+
+ *** WARNING in kpoint_methods.F:1572 :: RELAX_MULTIPLICITY: the number of ***
+ *** electrons is wrong, because the highest occupied level can only be    ***
+ *** filled partially. Use SCF%SMEAR.                                      ***
+
+    79 Broy./Diag. 0.20E+00    0.1     0.01865282        -0.2416576511  5.55E-01
+
+ *** WARNING in kpoint_methods.F:1572 :: RELAX_MULTIPLICITY: the number of ***
+ *** electrons is wrong, because the highest occupied level can only be    ***
+ *** filled partially. Use SCF%SMEAR.                                      ***
+
+    80 Broy./Diag. 0.20E+00    0.1     0.00520386        -0.2741587512 -3.25E-02
+
+ *** WARNING in kpoint_methods.F:1572 :: RELAX_MULTIPLICITY: the number of ***
+ *** electrons is wrong, because the highest occupied level can only be    ***
+ *** filled partially. Use SCF%SMEAR.                                      ***
+
+    81 Broy./Diag. 0.20E+00    0.1     0.67474316        -0.3069853762 -3.28E-02
+
+ *** WARNING in kpoint_methods.F:1572 :: RELAX_MULTIPLICITY: the number of ***
+ *** electrons is wrong, because the highest occupied level can only be    ***
+ *** filled partially. Use SCF%SMEAR.                                      ***
+
+    82 Broy./Diag. 0.20E+00    0.1     0.69326004        -0.8358369928 -5.29E-01
+
+ *** WARNING in kpoint_methods.F:1572 :: RELAX_MULTIPLICITY: the number of ***
+ *** electrons is wrong, because the highest occupied level can only be    ***
+ *** filled partially. Use SCF%SMEAR.                                      ***
+
+    83 Broy./Diag. 0.20E+00    0.1     0.69297543        -0.2719090771  5.64E-01
+
+ *** WARNING in kpoint_methods.F:1572 :: RELAX_MULTIPLICITY: the number of ***
+ *** electrons is wrong, because the highest occupied level can only be    ***
+ *** filled partially. Use SCF%SMEAR.                                      ***
+
+    84 Broy./Diag. 0.20E+00    0.1     0.69304459        -0.8371584056 -5.65E-01
+
+ *** WARNING in kpoint_methods.F:1572 :: RELAX_MULTIPLICITY: the number of ***
+ *** electrons is wrong, because the highest occupied level can only be    ***
+ *** filled partially. Use SCF%SMEAR.                                      ***
+
+    85 Broy./Diag. 0.20E+00    0.1     0.69248782        -0.2054534924  6.32E-01
+
+ *** WARNING in kpoint_methods.F:1572 :: RELAX_MULTIPLICITY: the number of ***
+ *** electrons is wrong, because the highest occupied level can only be    ***
+ *** filled partially. Use SCF%SMEAR.                                      ***
+
+    86 Broy./Diag. 0.20E+00    0.1     0.00087809        -0.8288140534 -6.23E-01
+
+ *** WARNING in kpoint_methods.F:1572 :: RELAX_MULTIPLICITY: the number of ***
+ *** electrons is wrong, because the highest occupied level can only be    ***
+ *** filled partially. Use SCF%SMEAR.                                      ***
+
+    87 Broy./Diag. 0.20E+00    0.1     0.00131439        -0.7478190818  8.10E-02
+
+ *** WARNING in kpoint_methods.F:1572 :: RELAX_MULTIPLICITY: the number of ***
+ *** electrons is wrong, because the highest occupied level can only be    ***
+ *** filled partially. Use SCF%SMEAR.                                      ***
+
+    88 Broy./Diag. 0.20E+00    0.1     0.71651251        -0.6579555877  8.99E-02
+
+ *** WARNING in kpoint_methods.F:1572 :: RELAX_MULTIPLICITY: the number of ***
+ *** electrons is wrong, because the highest occupied level can only be    ***
+ *** filled partially. Use SCF%SMEAR.                                      ***
+
+    89 Broy./Diag. 0.20E+00    0.9     0.71761538        -0.2180634040  4.40E-01
+
+ *** WARNING in kpoint_methods.F:1572 :: RELAX_MULTIPLICITY: the number of ***
+ *** electrons is wrong, because the highest occupied level can only be    ***
+ *** filled partially. Use SCF%SMEAR.                                      ***
+
+    90 Broy./Diag. 0.20E+00    0.1     0.71365684        -0.6932158777 -4.75E-01
+
+ *** WARNING in kpoint_methods.F:1572 :: RELAX_MULTIPLICITY: the number of ***
+ *** electrons is wrong, because the highest occupied level can only be    ***
+ *** filled partially. Use SCF%SMEAR.                                      ***
+
+    91 Broy./Diag. 0.20E+00    0.1     0.02638290        -0.1950199453  4.98E-01
+
+ *** WARNING in kpoint_methods.F:1572 :: RELAX_MULTIPLICITY: the number of ***
+ *** electrons is wrong, because the highest occupied level can only be    ***
+ *** filled partially. Use SCF%SMEAR.                                      ***
+
+    92 Broy./Diag. 0.20E+00    0.1     0.68763474        -0.2667196956 -7.17E-02
+
+ *** WARNING in kpoint_methods.F:1572 :: RELAX_MULTIPLICITY: the number of ***
+ *** electrons is wrong, because the highest occupied level can only be    ***
+ *** filled partially. Use SCF%SMEAR.                                      ***
+
+    93 Broy./Diag. 0.20E+00    0.1     0.00238481        -0.8058162109 -5.39E-01
+
+ *** WARNING in kpoint_methods.F:1572 :: RELAX_MULTIPLICITY: the number of ***
+ *** electrons is wrong, because the highest occupied level can only be    ***
+ *** filled partially. Use SCF%SMEAR.                                      ***
+
+    94 Broy./Diag. 0.20E+00    0.1     0.00235047        -0.6522020319  1.54E-01
+
+ *** WARNING in kpoint_methods.F:1572 :: RELAX_MULTIPLICITY: the number of ***
+ *** electrons is wrong, because the highest occupied level can only be    ***
+ *** filled partially. Use SCF%SMEAR.                                      ***
+
+    95 Broy./Diag. 0.20E+00    0.1     0.72821109        -0.5479078376  1.04E-01
+
+ *** WARNING in kpoint_methods.F:1572 :: RELAX_MULTIPLICITY: the number of ***
+ *** electrons is wrong, because the highest occupied level can only be    ***
+ *** filled partially. Use SCF%SMEAR.                                      ***
+
+    96 Broy./Diag. 0.20E+00    0.1     0.04004712        -0.1762442068  3.72E-01
+    97 Broy./Diag. 0.20E+00    0.1     0.69127623        -0.3740699321 -1.98E-01
+    98 Broy./Diag. 0.20E+00    0.1     0.00187074        -0.8737347335 -5.00E-01
+
+ *** WARNING in kpoint_methods.F:1572 :: RELAX_MULTIPLICITY: the number of ***
+ *** electrons is wrong, because the highest occupied level can only be    ***
+ *** filled partially. Use SCF%SMEAR.                                      ***
+
+    99 Broy./Diag. 0.20E+00    0.1     0.67071167        -0.8205196816  5.32E-02
+   100 Broy./Diag. 0.20E+00    0.1     0.67157859        -0.4331119724  3.87E-01
+
+  Leaving inner SCF loop after reaching   100 steps.
+
+
+  Electronic density on regular grids:         -1.3308546775       -0.3308546775
+  Core density on regular grids:                1.0000008132        0.0000008132
+  Total charge density on r-space grids:       -0.3308538643
+  Total charge density g-space grids:          -0.3308538643
+
+  Overlap energy of the core charge distribution:               0.00000000000010
+  Self energy of the core charge distribution:                 -1.41047395886939
+  Core Hamiltonian energy:                                      0.91164305616506
+  Hartree energy:                                               0.58737340235787
+  Exchange-correlation energy:                                 -0.52165447205697
+
+  Total energy:                                                -0.43311197240334
+
+ *** WARNING in qs_scf.F:1044 :: SCF run NOT converged ***
+
+
+  Integrated spin density:                                          0.3333333278
+  Integrated absolute spin density:                                 0.3341407591
+  Relaxed multiplicity: Single determinant S**2 :                      -0.333260
+
+ !-----------------------------------------------------------------------------!
+                     Mulliken Population Analysis
+
+ #  Atom  Element  Kind  Atomic population (alpha,beta) Net charge  Spin moment
+       1     H        1         0.666667     0.333333    -0.000000     0.333333
+ # Total charge and spin        0.666667     0.333333    -0.000000     0.333333
+
+ !-----------------------------------------------------------------------------!
+
+ !-----------------------------------------------------------------------------!
+                           Hirshfeld Charges
+
+  #Atom  Element  Kind  Ref Charge     Population       Spin moment  Net charge
+      1       H      1       1.000    0.510   0.309            0.202      0.181
+
+  Total Charge                                                            0.181
+ !-----------------------------------------------------------------------------!
+
+ ENERGY| Total FORCE_EVAL ( QS ) energy [hartree]             -0.433111972403341
+
+ -------------------------------------------------------------------------------
+ -                                                                             -
+ -                                DBCSR STATISTICS                             -
+ -                                                                             -
+ -------------------------------------------------------------------------------
+ COUNTER                                    TOTAL       BLAS       SMM       ACC
+ flops inhomo. stacks                           0       0.0%      0.0%      0.0%
+ flops total                         0.000000E+00       0.0%      0.0%      0.0%
+ flops max/rank                      0.000000E+00       0.0%      0.0%      0.0%
+ matmuls inhomo. stacks                         0       0.0%      0.0%      0.0%
+ matmuls total                                  0       0.0%      0.0%      0.0%
+ number of processed stacks                     0       0.0%      0.0%      0.0%
+ average stack size                                     0.0       0.0       0.0
+ marketing flops                     0.000000E+00
+ -------------------------------------------------------------------------------
+ -                                                                             -
+ -                      DBCSR MESSAGE PASSING PERFORMANCE                      -
+ -                                                                             -
+ -------------------------------------------------------------------------------
+ ROUTINE             CALLS      AVE VOLUME [Bytes]
+ MP_Bcast                1                     12.
+ MP_Allreduce           19                     21.
+ -------------------------------------------------------------------------------
+
+ -------------------------------------------------------------------------------
+ -                                                                             -
+ -                                GRID STATISTICS                              -
+ -                                                                             -
+ -------------------------------------------------------------------------------
+ LP    KERNEL             BACKEND                              COUNT     PERCENT
+ 2     collocate ortho    CPU                                 306434      50.25%
+ 2     integrate ortho    CPU                                 303400      49.75%
+ 0     collocate general  CPU                                      2       0.00%
+ 0     integrate general  CPU                                      2       0.00%
+ -------------------------------------------------------------------------------
+ -------------------------------------------------------------------------------
+ -                                                                             -
+ -                             FFT TIMING REPORT                               -
+ -                                                                             -
+ -------------------------------------------------------------------------------
+ ROUTINE                          CALLS           SELF TIME          TOTAL TIME
+                                          AVERAGE   MAXIMUM   AVERAGE   MAXIMUM
+ library                           3525     0.000     0.000     0.195     0.195
+ 3d_local                          3509     0.002     0.002     0.194     0.194
+ 3d_l_bw_i_9_45_45                 1300     0.106     0.106     0.106     0.106
+ 3d_l_fw_i_9_45_45                 1003     0.080     0.080     0.080     0.080
+ 3d_l_fw_i_6_25_25                  202     0.002     0.002     0.002     0.002
+ 3d_l_bw_i_6_25_25                  200     0.002     0.002     0.002     0.002
+ register_3d_local                   16     0.000     0.000     0.001     0.001
+ 3d_l_fw_i_4_15_15                  202     0.001     0.001     0.001     0.001
+ 3d_l_bw_i_4_15_15                  200     0.001     0.001     0.001     0.001
+ register_3d_l_fw_i_9_45_45           1     0.000     0.000     0.000     0.000
+ 3d_l_bw_i_2_9_9                    200     0.000     0.000     0.000     0.000
+ 3d_l_fw_i_2_9_9                    202     0.000     0.000     0.000     0.000
+ register_3d_l_bw_i_9_45_45           1     0.000     0.000     0.000     0.000
+ register_3d_l_fw_i_6_25_25           1     0.000     0.000     0.000     0.000
+ register_3d_l_bw_o_9_45_45           1     0.000     0.000     0.000     0.000
+ register_3d_l_fw_o_9_45_45           1     0.000     0.000     0.000     0.000
+ register_3d_l_bw_i_6_25_25           1     0.000     0.000     0.000     0.000
+ register_3d_l_fw_i_2_9_9             1     0.000     0.000     0.000     0.000
+ register_3d_l_fw_i_4_15_15           1     0.000     0.000     0.000     0.000
+ register_3d_l_bw_o_2_9_9             1     0.000     0.000     0.000     0.000
+ register_3d_l_bw_i_4_15_15           1     0.000     0.000     0.000     0.000
+ register_3d_l_fw_o_4_15_15           1     0.000     0.000     0.000     0.000
+ register_3d_l_bw_i_2_9_9             1     0.000     0.000     0.000     0.000
+ register_3d_l_fw_o_6_25_25           1     0.000     0.000     0.000     0.000
+ register_3d_l_fw_o_2_9_9             1     0.000     0.000     0.000     0.000
+ register_3d_l_bw_o_6_25_25           1     0.000     0.000     0.000     0.000
+ register_3d_l_bw_o_4_15_15           1     0.000     0.000     0.000     0.000
+ -------------------------------------------------------------------------------
+
+ -------------------------------------------------------------------------------
+ -                                                                             -
+ -                          OFFLOAD MEMPOOL STATISTICS                         -
+ -                                                                             -
+ -------------------------------------------------------------------------------
+ Memory consumption                Number of allocations  Used [MiB]  Size [MiB]
+ Host                                                  6           0           0
+ -------------------------------------------------------------------------------
+
+ MEMORY| Estimated peak process memory [MiB]                                 183
+
+ -------------------------------------------------------------------------------
+ ----                             MULTIGRID INFO                            ----
+ -------------------------------------------------------------------------------
+ count for grid        1:           1039          cutoff [a.u.]          100.00
+ count for grid        2:            583          cutoff [a.u.]           33.33
+ count for grid        3:            843          cutoff [a.u.]           11.11
+ count for grid        4:             12          cutoff [a.u.]            3.70
+ total gridlevel count  :           2477
+
+ -------------------------------------------------------------------------------
+ -                                                                             -
+ -                         MESSAGE PASSING PERFORMANCE                         -
+ -                                                                             -
+ -------------------------------------------------------------------------------
+
+ ROUTINE             CALLS      AVE VOLUME [Bytes]
+ MP_Group                6
+ MP_Bcast              100                      4.
+ MP_Allreduce        75271                      8.
+ MP_Sync                 4
+ MP_Alltoall           101                     32.
+ -------------------------------------------------------------------------------
+
+
+ -------------------------------------------------------------------------------
+ -                                                                             -
+ -                           R E F E R E N C E S                               -
+ -                                                                             -
+ -------------------------------------------------------------------------------
+ 
+ CP2K version 2026.2 (Development Version), the CP2K developers group (2026).
+ CP2K is freely available from https://www.cp2k.org/ .
+ 
+ M. Iannuzzi, J. Wilhelm, F. Stein, A. Bussy, H. Elgabarty, D. Golze, A. Hehn, 
+ M. Graml, S. Marek, B. Sertcan Gökmen, C. Schran, H. Forbert, R. Z. 
+ Khaliullin, A. Kozhevnikov, M. Taillefumier, R. Meli, V. V. Rybkin, M. Brehm, 
+ R. Schade, O. Schütt, J. V. Pototschnig, H. Mirhosseini, A. Knüpfer, D. Marx, 
+ M. Krack, J. Hutter, T. D. Kühne.
+ J. Phys. Chem. B 130, 1237-1310 (2026).
+ The CP2K Program Package Made Simple.
+ https://doi.org/10.1021/acs.jpcb.5c05851
+
+ T. D. Kühne, M. Iannuzzi, M. Del Ben, V. V. Rybkin, P. Seewald, F. Stein, T. 
+ Laino, R. Z. Khaliullin, O. Schütt, F. Schiffmann, D. Golze, J. Wilhelm, S. 
+ Chulkov, M. H. Bani-Hashemian, V. Weber, U. Borstnik, M. Taillefumier, A. S. 
+ Jakobovits, A. Lazzaro, H. Pabst, T. Müller, R. Schade, M. Guidon, S. 
+ Andermatt, N. Holmberg, G. K. Schenter, A. Hehn, A. Bussy, F. Belleflamme, G. 
+ Tabacchi, A. Glöß, M. Lass, I. Bethune, C. J. Mundy, C. Plessl, M. Watkins, 
+ J. VandeVondele, M. Krack, J. Hutter.
+ J. Chem. Phys. 152, 194103 (2020).
+ CP2K: An electronic structure and molecular dynamics software package - 
+ Quickstep: Efficient and accurate electronic structure calculations.
+ https://doi.org/10.1063/5.0007045
+
+ A. Togo, I. Tanaka.
+ arXiv, 1808.01590 (2018).
+ Spglib : a software library for crystal symmetry search.
+
+ O. Schuett, P. Messmer, J. Hutter, J. VandeVondele.
+ Electronic Structure Calculations on Graphics Processing Units, 173-190 (2016).
+ GPU-Accelerated Sparse Matrix-Matrix Multiplication for Linear Scaling Density 
+ Functional Theory.
+ https://doi.org/10.1002/9781118670712.ch8
+
+ U. Borstnik, J. VandeVondele, V. Weber, J. Hutter.
+ Parallel Comput. 40, 47-58 (2014).
+ Sparse matrix multiplication: The distributed block-compressed sparse row 
+ library.
+ https://doi.org/10.1016/j.parco.2014.03.012
+
+ J. VandeVondele, J. Hutter.
+ J. Chem. Phys. 127, 114105 (2007).
+ Gaussian basis sets for accurate calculations on molecular systems in gas and 
+ condensed phases.
+ https://doi.org/10.1063/1.2770708
+
+ J. VandeVondele, M. Krack, F. Mohamed, M. Parrinello, T. Chassaing, J. Hutter.
+ Comput. Phys. Commun. 167, 103-128 (2005).
+ QUICKSTEP: Fast and accurate density functional calculations using a mixed 
+ Gaussian and plane waves approach.
+ https://doi.org/10.1016/j.cpc.2004.12.014
+
+ M. Krack.
+ Theor. Chem. Acc. 114, 145-152 (2005).
+ Pseudopotentials for H to Kr optimized for gradient-corrected 
+ exchange-correlation functionals.
+ https://doi.org/10.1007/s00214-005-0655-y
+
+ C. Hartwigsen, S. Goedecker, J. Hutter.
+ Phys. Rev. B 58, 3641-3662 (1998).
+ Relativistic separable dual-space Gaussian pseudopotentials from H to Rn.
+ https://doi.org/10.1103/PhysRevB.58.3641
+
+ G. Lippert, J. Hutter, M. Parrinello.
+ Mol. Phys. 92, 477-487 (1997).
+ A hybrid Gaussian and plane wave density functional scheme.
+ https://doi.org/10.1080/002689797170220
+
+ S. Goedecker, M. Teter, J. Hutter.
+ Phys. Rev. B 54, 1703-1710 (1996).
+ Separable dual-space Gaussian pseudopotentials.
+ https://doi.org/10.1103/PhysRevB.54.1703
+
+ J. P. Perdew, K. Burke, M. Ernzerhof.
+ Phys. Rev. Lett. 77, 3865-3868 (1996).
+ Generalized gradient approximation made simple.
+ https://doi.org/10.1103/PhysRevLett.77.3865
+
+ C.-L. Fu, K.-M. Ho.
+ Phys. Rev. B 28, 5480-5486 (1983).
+ First-principles calculation of the equilibrium ground-state properties of 
+ transition metals: Applications to Nb and Mo.
+ https://doi.org/10.1103/PhysRevB.28.5480
+
+ T. G. Worlton, J. L. Warren.
+ Comput. Phys. Commun. 3, 88-117 (1972).
+ Group-theoretical analysis of lattice vibrations.
+ https://doi.org/10.1016/0010-4655(72)90058-6
+
+ C. G. Broyden.
+ Math. Comput. 19, 577-593 (1965).
+ A class of methods for solving nonlinear simultaneous equations.
+ https://doi.org/10.1090/S0025-5718-1965-0198670-6
+
+
+ -------------------------------------------------------------------------------
+ -                                                                             -
+ -                                T I M I N G                                  -
+ -                                                                             -
+ -------------------------------------------------------------------------------
+ SUBROUTINE                       CALLS  ASD         SELF TIME        TOTAL TIME
+                                MAXIMUM       AVERAGE  MAXIMUM  AVERAGE  MAXIMUM
+ CP2K                                 1  1.0    0.005    0.005    8.422    8.422
+ qs_energies                          1  2.0    0.001    0.001    8.205    8.205
+ scf_env_do_scf                       1  3.0    0.000    0.000    8.144    8.144
+ scf_env_do_scf_inner_loop          100  4.0    0.899    0.899    8.144    8.144
+ qs_ks_update_qs_env                100  5.0    0.001    0.001    3.953    3.953
+ rebuild_ks_matrix                  100  6.0    0.000    0.000    3.599    3.599
+ qs_ks_build_kohn_sham_matrix       100  7.0    0.054    0.054    3.598    3.598
+ sum_up_and_integrate               100  8.0    0.001    0.001    2.865    2.865
+ integrate_v_rspace                 200  9.0    0.003    0.003    2.860    2.860
+ grid_integrate_task_list           200 10.0    2.806    2.806    2.806    2.806
+ qs_rho_update_rho_low              101  5.0    0.001    0.001    2.659    2.659
+ calculate_rho_elec                 202  6.0    0.008    0.008    2.658    2.658
+ grid_collocate_task_list           202  7.0    2.566    2.566    2.566    2.566
+ qs_vxc_create                      100  8.0    0.001    0.001    0.531    0.531
+ xc_vxc_pw_create                   100  9.0    0.014    0.014    0.530    0.530
+ xc_rho_set_and_dset_create         100 10.0    0.030    0.030    0.413    0.413
+ evaluate_core_matrix_traces        100  6.0    0.000    0.000    0.354    0.354
+ calculate_ptrace_kp                200  7.0    0.001    0.001    0.354    0.354
+ dbcsr_dot_batch                    202  8.0    0.190    0.190    0.352    0.352
+ xc_functional_eval                 100 11.0    0.000    0.000    0.309    0.309
+ pbe_lsd_eval                       100 12.0    0.308    0.308    0.308    0.308
+ self_consistency_check             100  5.0    0.035    0.035    0.272    0.272
+ fft_wrap_pw1pw2                   3509  9.8    0.006    0.006    0.264    0.264
+ fft_wrap_pw1pw2_100               2303 10.9    0.005    0.005    0.241    0.241
+ dbcsr_copy                      149573  6.5    0.132    0.132    0.236    0.236
+ create_qs_kind_set                   1  2.0    0.000    0.000    0.200    0.200
+ read_qs_kind                         1  3.0    0.007    0.007    0.200    0.200
+ fft3d_s                           3509 11.8    0.197    0.197    0.197    0.197
+ cp_sm_mix                        74600  6.0    0.117    0.117    0.196    0.196
+ parser_read_line                  3076  4.0    0.001    0.001    0.193    0.193
+ parser_read_line_low                 4  5.0    0.193    0.193    0.193    0.193
+ -------------------------------------------------------------------------------
+
+ The number of warnings for this run is : 86
+ 
+ -------------------------------------------------------------------------------
+  **** **** ******  **  PROGRAM ENDED AT                 2026-12-25 11:38:24.026
+ ***** ** ***  *** **   PROGRAM RAN ON                                    login3
+ **    ****   ******    PROGRAM RAN BY                                  user
+ ***** **    ** ** **   PROGRAM PROCESS ID                               1945822
+  **** **  *******  **  PROGRAM STOPPED IN /scratch/...

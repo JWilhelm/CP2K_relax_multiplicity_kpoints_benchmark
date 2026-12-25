@@ -58,7 +58,8 @@ reference does not converge within 200 steps, no judgement is possible; these ru
 With k-points reduced by the crystal symmetry and without smearing, a metal can end with a wrong number of electrons, because a
 level at a k-point and at all its equivalent k-points can only be filled together. Example: `Fe_m9_k222_symmetry_fixed` has 32.23
 instead of 32 electrons on the current CP2K master, without a message. The fix does not change this; with
-`RELAX_MULTIPLICITY` a warning now names it and recommends smearing.
+`RELAX_MULTIPLICITY` a warning now names it and recommends smearing. A second pull request keeps the right number of electrons with
+`RELAX_MULTIPLICITY`: see [electron_number](electron_number/README.md).
 
 ## Further checks (`inputs_further_checks/`, written after the first results)
 
